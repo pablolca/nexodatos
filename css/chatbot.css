@@ -1,0 +1,338 @@
+/* =========================================================
+   NexoDatos — ASISTENTE VIRTUAL "BIZ"
+   Se carga en TODAS las páginas (junto a js/chatbot.js).
+
+   Contiene: botón flotante, icono de la biznaga con bocadillo,
+   ventana del chat, mensajes, sugerencias y versión móvil.
+   ========================================================= */
+
+/* =========================================================
+   Asistente virtual (js/chatbot.js)
+   ========================================================= */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 200;
+  font-family: var(--fuente);
+}
+
+.chat__lanzador {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-left: auto;
+  border: none;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--grafito-900);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.chat__lanzador:hover { transform: scale(1.07); background: var(--acento-hover); }
+
+.chat__lanzador:focus-visible {
+  outline: 3px solid var(--grafito-900);
+  outline-offset: 3px;
+}
+
+/* Pulso para llamar la atención hasta que se abre por primera vez */
+.chat:not(.chat--visto) .chat__lanzador::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--acento);
+  animation: pulso-chat 2s ease-out infinite;
+}
+
+@keyframes pulso-chat {
+  from { transform: scale(1); opacity: 0.9; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+
+.chat__burbuja-aviso {
+  position: absolute;
+  right: 74px;
+  white-space: nowrap;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--grafito-900);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  animation: subir 0.6s 1.5s ease-out both;
+}
+
+.chat--visto .chat__burbuja-aviso { display: none; }
+
+/* --- Icono de Biz: biznaga con bocadillo --- */
+.biz__petalos {
+  transform-origin: 32px 32px;
+  transition: transform 0.6s ease;
+}
+
+/* En reposo los pétalos se balancean un poco, como una flor */
+.chat__lanzador .biz__petalos { animation: balanceo 6s ease-in-out infinite; }
+
+/* Al pasar el ratón la flor gira */
+.chat__lanzador:hover .biz__petalos {
+  animation: none;
+  transform: rotate(45deg);
+}
+
+/* Los tres puntos del bocadillo "hablan" de vez en cuando */
+.chat__lanzador .biz__puntos circle { animation: hablar 3s ease-in-out infinite; }
+.chat__lanzador .biz__puntos circle:nth-child(2) { animation-delay: 0.15s; }
+.chat__lanzador .biz__puntos circle:nth-child(3) { animation-delay: 0.3s; }
+
+/* Mientras Biz piensa la respuesta, la flor del avatar gira */
+.chat--pensando .chat__avatar .biz__petalos { animation: girar 2.4s linear infinite; }
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+
+@keyframes hablar {
+  0%, 70%, 100% { transform: translateY(0); }
+  80%           { transform: translateY(-2.5px); }
+}
+
+.chat__icono-cerrar { display: none; }
+.chat--abierto .chat__icono-abrir { display: none; }
+.chat--abierto .chat__icono-cerrar { display: block; }
+
+.chat__panel {
+  position: absolute;
+  right: 0;
+  bottom: 78px;
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  height: min(560px, 100vh - 120px);
+  border-radius: 18px;
+  background: var(--fondo);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: chat-abrir 0.25s ease-out;
+}
+
+.chat__panel[hidden] { display: none; }
+
+@keyframes chat-abrir {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.chat__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--grafito-900);
+  color: #fff;
+}
+
+.chat__cabecera strong { display: block; font-size: 0.95rem; }
+
+.chat__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--grafito-800);
+}
+
+.chat__estado {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+
+.chat__estado::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.chat__reiniciar {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+}
+
+.chat__reiniciar:hover { background: var(--grafito-800); color: var(--acento); }
+
+.chat__mensajes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--fondo-alterno);
+}
+
+.chat__mensaje {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  animation: subir 0.25s ease-out;
+}
+
+.chat__mensaje--bot {
+  align-self: flex-start;
+  background: var(--fondo);
+  color: var(--texto);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.chat__mensaje--usuario {
+  align-self: flex-end;
+  background: var(--grafito-900);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat__escribiendo {
+  display: flex;
+  gap: 4px;
+  padding: 0.85rem 1rem;
+}
+
+.chat__escribiendo span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a1a1aa;
+  animation: escribiendo 1.2s ease-in-out infinite;
+}
+
+.chat__escribiendo span:nth-child(2) { animation-delay: 0.15s; }
+.chat__escribiendo span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes escribiendo {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+.chat__sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1rem 0.8rem;
+  background: var(--fondo-alterno);
+}
+
+.chat__sugerencias[hidden] { display: none; }
+
+.chat__sugerencias button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--grafito-900);
+  font: 500 0.8rem var(--fuente);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.chat__sugerencias button:hover {
+  border-color: var(--acento);
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.chat__form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border-top: 1px solid var(--borde);
+}
+
+.chat__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--fondo-alterno);
+  font: 400 0.92rem var(--fuente);
+  color: var(--texto);
+}
+
+.chat__form input:focus {
+  outline: none;
+  border-color: var(--acento-oscuro);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.3);
+}
+
+.chat__form button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--grafito-900);
+  cursor: pointer;
+}
+
+.chat__form button:hover { background: var(--acento-hover); }
+.chat__form button[disabled] { opacity: 0.5; cursor: wait; }
+
+.chat__legal {
+  margin: 0;
+  padding: 0 0.8rem 0.7rem;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.chat__legal a { color: var(--acento-oscuro); }
+
+@media (max-width: 480px) {
+  .chat { right: 16px; bottom: 16px; }
+  .chat__panel {
+    position: fixed;
+    inset: 12px 12px 90px 12px;
+    width: auto;
+    height: auto;
+  }
+  .chat__burbuja-aviso { display: none; }
+}

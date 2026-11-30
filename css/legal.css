@@ -1,0 +1,163 @@
+/* =========================================================
+   NexoDatos — PÁGINAS LEGALES
+   (paginas/privacidad.html y paginas/aviso-legal.html)
+
+   Contiene: índice lateral, tarjeta de texto legal, fichas,
+   avisos, tablas y tarjetas de derechos.
+   ========================================================= */
+
+/* ---------- Política de privacidad ---------- */
+.legal {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.legal__indice {
+  position: sticky;
+  top: 90px;
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+.legal__indice-titulo {
+  margin-bottom: 0.8rem;
+  font: 700 0.8rem var(--fuente);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento-oscuro);
+}
+
+.legal__indice ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.legal__indice a {
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.legal__indice a:hover,
+.legal__indice a.activo {
+  color: var(--grafito-900);
+  font-weight: 600;
+}
+
+.legal__texto {
+  padding: 2.5rem;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+}
+
+.legal__texto section { scroll-margin-top: 90px; }
+.legal__texto section + section {
+  margin-top: 2.2rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--borde);
+}
+
+.legal__texto h2 { font-size: 1.4rem; }
+.legal__texto p,
+.legal__texto li { color: var(--texto-suave); }
+.legal__texto strong { color: var(--grafito-900); }
+.legal__texto a { color: var(--acento-oscuro); }
+
+/* Botón con aspecto de enlace (abre el panel de cookies) */
+.enlace-boton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--acento-oscuro);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.legal__texto ul { padding-left: 1.2rem; }
+.legal__texto li + li { margin-top: 0.4rem; }
+
+.legal__fecha {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--fondo-alterno);
+  font-size: 0.85rem;
+  margin-bottom: 2rem !important;
+}
+
+.legal__ficha {
+  list-style: none;
+  padding: 1.2rem 1.4rem !important;
+  border-radius: 12px;
+  background: var(--fondo-alterno);
+  border-left: 4px solid var(--acento);
+}
+
+.legal__aviso {
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  background: #fef9c3;
+  color: #713f12 !important;
+}
+
+.legal__aviso strong { color: #713f12; }
+
+.tabla-legal { overflow-x: auto; margin-bottom: 1rem; }
+
+.tabla-legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.tabla-legal th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--grafito-900);
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.tabla-legal td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--borde);
+  color: var(--texto-suave);
+}
+
+.tabla-legal tr:nth-child(even) td { background: var(--fondo-alterno); }
+
+.derechos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.derechos div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+
+.derechos span { font-size: 0.85rem; color: var(--texto-suave); }
+
+.legal__volver { margin-top: 2.5rem; }
+
+@media (max-width: 900px) {
+  .legal { grid-template-columns: minmax(0, 1fr); }
+  .legal__indice { position: static; }
+}
+
+@media (max-width: 600px) {
+  .legal__texto { padding: 1.5rem; }
+}

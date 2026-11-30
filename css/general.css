@@ -1,0 +1,682 @@
+/* =========================================================
+   NexoDatos — ESTILOS GENERALES
+   Se cargan en TODAS las páginas.
+
+   Contiene: colores y fuentes (:root), estilos base, botones,
+   cabecera y menú, pie, secciones, campos de formulario,
+   cabecera de las páginas interiores y animaciones comunes.
+
+   👉 Para cambiar los colores de toda la web, edita :root.
+   ========================================================= */
+
+
+:root {
+  --grafito-900: #18181b;
+  --grafito-800: #27272a;
+  --grafito-600: #52525b;
+  --acento: #facc15;
+  --acento-hover: #eab308;      /* amarillo un poco más intenso para hover */
+  --acento-oscuro: #a16207;     /* versión legible sobre fondo blanco */
+  --sobre-acento: #18181b;      /* texto encima del amarillo */
+  --texto: #1c1917;
+  --texto-suave: #57534e;
+  --fondo: #ffffff;
+  --fondo-alterno: #f5f5f4;
+  --borde: #e4e4e7;
+  --radio: 14px;
+  --sombra: 0 10px 30px rgba(24, 24, 27, 0.08);
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-titulos: "Space Grotesk", var(--fuente);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+  color: var(--grafito-900);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--grafito-600); }
+
+img { max-width: 100%; display: block; }
+
+.contenedor {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento-oscuro);
+  margin-bottom: 0.8rem;
+}
+
+.etiqueta--clara { color: var(--acento); }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid var(--acento);
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font: 600 1rem var(--fuente);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.boton:hover {
+  background: var(--acento-hover);
+  border-color: var(--acento-hover);
+  transform: translateY(-2px);
+}
+
+.boton--secundario {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.boton--secundario:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+.boton--pequeno {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Aviso de proyecto académico (franja superior) ---------- */
+.aviso-academico {
+  padding: 0.45rem 16px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.cabecera__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 700 1.35rem var(--fuente-titulos);
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo__icono {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.nav a {
+  color: #d4d4d8;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav a:hover { color: #fff; }
+.nav a.boton { color: var(--sobre-acento); }
+
+.menu-toggle { display: none; }
+
+.menu-boton {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-boton span {
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 5.5rem 0; }
+
+.seccion--alterna { background: var(--fondo-alterno); }
+
+.seccion--oscura {
+  background: var(--grafito-900);
+  color: #d4d4d8;
+}
+
+.seccion--oscura h2 { color: #fff; }
+
+.seccion__cabecera {
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.seccion__cabecera p:last-child { color: var(--texto-suave); }
+
+/* ---------- Cabecera al hacer scroll y enlace activo ---------- */
+.cabecera { transition: box-shadow 0.3s, background 0.3s; }
+
+.cabecera--scroll {
+  background: rgba(24, 24, 27, 0.98);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nav a:not(.boton) { position: relative; }
+
+.nav a:not(.boton)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: var(--acento);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.nav a.activo { color: #fff; }
+.nav a.activo::after,
+.nav a:not(.boton):hover::after { transform: scaleX(1); }
+
+/* =========================================================
+   Páginas interiores (empleo.html y privacidad.html)
+   ========================================================= */
+.pagina-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 4rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(250, 204, 21, 0.18), transparent 40%),
+    linear-gradient(160deg, var(--grafito-900), var(--grafito-800));
+  color: #d4d4d8;
+}
+
+.pagina-hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  max-width: 760px;
+}
+
+.pagina-hero h1 span { color: var(--acento); }
+
+.pagina-hero p {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.pagina-hero .contenedor > * {
+  opacity: 0;
+  animation: subir 0.7s ease-out forwards;
+}
+
+.pagina-hero .contenedor > :nth-child(2) { animation-delay: 0.1s; }
+.pagina-hero .contenedor > :nth-child(3) { animation-delay: 0.2s; }
+
+.migas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.migas a {
+  color: var(--acento);
+  text-decoration: none;
+}
+
+.migas a:hover { text-decoration: underline; }
+
+.seccion--pegada { padding-top: 3.5rem; }
+
+/* Enlaces legales del pie */
+.pie__enlaces {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Validación del formulario ---------- */
+.campo--error input,
+.campo--error textarea {
+  border-color: #f87171 !important;
+}
+
+.campo__aviso {
+  font-size: 0.8rem;
+  color: #fca5a5;
+}
+
+.formulario__estado {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+}
+
+.formulario__estado--ok { color: var(--acento); }
+
+.formulario button[disabled] { opacity: 0.7; cursor: wait; }
+
+.pie a {
+  color: #d4d4d8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 212, 227, 0.35);
+}
+
+.pie a:hover { color: #fff; border-color: #fff; }
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo--completo { grid-column: 1 / -1; }
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #d4d4d8;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: 400 0.95rem var(--fuente);
+}
+
+/* Los campos de texto se ajustan al ancho disponible para no ensanchar
+   la página en móviles pequeños (no se aplica a casillas ni botones de opción) */
+.campo input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.campo select option { color: var(--texto); }
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+}
+
+.campo textarea { resize: vertical; }
+
+/* ---------- Pie ---------- */
+.pie {
+  padding: 2.5rem 0;
+  background: #0f0f11;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pie p { margin: 0.25rem 0; }
+
+.pie__eslogan {
+  margin-bottom: 1rem !important;
+  font: 700 1.3rem var(--fuente-titulos);
+  color: var(--acento);
+}
+.pie strong { color: #fff; }
+.pie__copy { font-size: 0.8rem; margin-top: 1rem !important; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Logo biznaga: los pétalos giran al pasar el ratón --- */
+.logo__petalos {
+  transform-origin: 32px 32px;
+  transition: transform 0.6s ease;
+}
+
+.logo:hover .logo__petalos { transform: rotate(45deg); }
+
+.logo__icono svg { transition: transform 0.4s ease; }
+.logo:hover .logo__icono svg { transform: scale(1.08); }
+
+/* --- Aparición al hacer scroll (la clase la pone el script) --- */
+html .revelar {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+html .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Las tarjetas de servicio mantienen su efecto hover tras aparecer */
+.servicio.revelar.visible:hover { transform: translateY(-4px); }
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Accesibilidad: sin movimiento si el usuario lo pide --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero__texto > *,
+  .hero__visual,
+  .pagina-hero .contenedor > *,
+  .revelar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .paso:not(:last-child)::after { transform: none; }
+}
+/* =========================================================
+   Responsive (común a todas las páginas)
+   ========================================================= */
+@media (max-width: 720px) {
+  .menu-boton { display: flex; }
+
+  .nav {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 16px 1rem;
+    background: var(--grafito-900);
+    display: none;
+  }
+
+  .nav a { padding: 0.8rem 0; }
+  .nav a.boton { text-align: center; margin-top: 0.5rem; }
+
+  .menu-toggle:checked ~ .nav { display: flex; }
+
+  .seccion { padding: 4rem 0; }
+  .seccion--pegada { padding-top: 3rem; }
+}
+
+/* =========================================================
+   Cookies (js/cookies.js): banner, panel de configuración
+   y contenidos bloqueados hasta dar permiso
+   ========================================================= */
+.nd-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  width: min(1040px, 100% - 32px);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radio);
+  background: var(--grafito-900);
+  color: #d4d4d8;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  animation: nd-aviso-entrar 0.4s ease-out;
+}
+
+.nd-aviso[hidden] { display: none; }
+
+@keyframes nd-aviso-entrar {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.nd-aviso__texto p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+
+.nd-aviso__titulo {
+  margin-bottom: 0.25rem !important;
+  font: 700 1.05rem var(--fuente-titulos) !important;
+  color: #fff;
+}
+
+.nd-aviso a { color: var(--acento); }
+
+.nd-aviso__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* Aceptar y Rechazar con el mismo peso visual (pauta de la AEPD) */
+.nd-aviso__boton {
+  min-width: 120px;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--acento);
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font: 600 0.92rem var(--fuente);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nd-aviso__boton:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
+
+.nd-aviso__boton--texto {
+  min-width: 0;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.nd-aviso__boton--texto:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+
+.nd-aviso__boton:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Mientras no se elija, el chatbot se oculta para no tapar el aviso */
+.nd-aviso-pendiente .chat { display: none; }
+
+/* Panel de configuración */
+.nd-preferencias {
+  width: min(620px, 100% - 32px);
+  max-height: calc(100vh - 40px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radio);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.nd-preferencias::backdrop { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(3px); }
+
+.nd-preferencias__form { padding: 2rem; }
+
+.nd-preferencias h2 { font-size: 1.5rem; }
+
+.nd-preferencias__intro { color: var(--texto-suave); font-size: 0.93rem; }
+
+.nd-preferencias__lista {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.nd-preferencias__categoria {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.nd-preferencias__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.nd-preferencias__categoria p { margin: 0; font-size: 0.88rem; color: var(--texto-suave); }
+
+.nd-preferencias__servicios { margin-top: 0.35rem !important; font-size: 0.8rem !important; }
+
+.nd-preferencias .nd-aviso__botones { justify-content: flex-end; }
+
+.nd-preferencias .nd-aviso__boton--texto,
+.nd-preferencias .nd-aviso__boton { min-width: 0; }
+
+/* Interruptor */
+.interruptor { position: relative; display: inline-flex; cursor: pointer; flex-shrink: 0; }
+
+.interruptor input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.interruptor__pista {
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: #d4d4d8;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.interruptor__pista::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+
+.interruptor input:checked + .interruptor__pista { background: var(--grafito-900); }
+.interruptor input:checked + .interruptor__pista::after { transform: translateX(20px); background: var(--acento); }
+.interruptor input:focus-visible + .interruptor__pista { outline: 3px solid var(--acento-oscuro); outline-offset: 2px; }
+.interruptor--fijo { cursor: not-allowed; opacity: 0.6; }
+
+/* Enlace "Configurar cookies" del pie (es un botón con aspecto de enlace) */
+.pie__preferencias {
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid rgba(201, 212, 227, 0.35);
+  background: none;
+  color: #d4d4d8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pie__preferencias:hover { color: #fff; border-color: #fff; }
+
+/* Contenido externo bloqueado (por ejemplo, el mapa) */
+.nd-externo { position: relative; }
+
+.nd-externo__aviso {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border: 2px dashed #c4c4c8;
+  border-radius: var(--radio);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(82, 82, 91, 0.04) 14px 28px),
+    var(--fondo-alterno);
+  text-align: center;
+}
+
+.nd-externo__aviso p { margin: 0; max-width: 360px; font-size: 0.92rem; color: var(--texto-suave); }
+.nd-externo__aviso strong { color: var(--grafito-900); }
+.nd-externo__aviso svg { color: var(--acento-oscuro); }
+
+.nd-externo--activo .nd-externo__aviso { display: none; }
+
+@media (max-width: 720px) {
+  .nd-aviso { flex-direction: column; align-items: stretch; bottom: 12px; padding: 1.1rem; }
+  .nd-aviso__botones { justify-content: stretch; }
+  .nd-aviso__boton { flex: 1; min-width: 0; }
+  .nd-preferencias__form { padding: 1.4rem; }
+}

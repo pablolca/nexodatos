@@ -1,0 +1,195 @@
+/* =========================================================
+   NexoDatos — OFICINA EN 3D (paginas/oficina-3d.html)
+
+   Contiene: barra de vistas y opciones, lienzo del visor 3D,
+   etiquetas de las zonas y bloque informativo.
+   ========================================================= */
+
+.visor3d {
+  border-radius: var(--radio);
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+/* ---------- Barra de vistas y opciones ---------- */
+.visor3d__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--grafito-900);
+}
+
+.visor3d__vistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.visor3d__vista {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: #d4d4d8;
+  font: 500 0.88rem var(--fuente);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.visor3d__vista:hover { border-color: var(--acento); color: #fff; }
+
+.visor3d__vista.activa {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.visor3d__vista:focus-visible,
+.visor3d__opcion input:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.visor3d__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+
+.visor3d__opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d4d4d8;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.visor3d__opcion input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--acento);
+}
+
+/* ---------- Lienzo ---------- */
+.visor3d__lienzo {
+  position: relative;
+  height: min(70vh, 620px);
+  min-height: 380px;
+  background: #f5f5f4;
+  touch-action: none;          /* los gestos táctiles mueven el modelo, no la página */
+  cursor: grab;
+}
+
+.visor3d__lienzo:active { cursor: grabbing; }
+
+.visor3d__lienzo canvas { display: block; }
+
+.visor3d__etiquetas {
+  position: absolute;
+  inset: 0;
+}
+
+.visor3d__cargando {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* Etiquetas flotantes de cada zona */
+.etiqueta3d {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--grafito-900);
+  color: #fff;
+  font: 600 0.8rem var(--fuente);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.etiqueta3d::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--acento);
+  vertical-align: 1px;
+}
+
+.etiqueta3d--reuniones::before { background: #a1a1aa; }
+.etiqueta3d--descanso::before { background: #60a5fa; }
+.etiqueta3d--office::before { background: #34d399; }
+.etiqueta3d--entrada { background: var(--acento); color: var(--sobre-acento); }
+.etiqueta3d--entrada::before { background: var(--grafito-900); }
+.etiqueta3d--calle { background: transparent; color: var(--acento-oscuro); box-shadow: none; letter-spacing: 0.15em; text-transform: uppercase; }
+.etiqueta3d--calle::before { display: none; }
+
+.visor3d__ayuda {
+  margin: 0;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borde);
+}
+
+.visor3d__ayuda strong { color: var(--grafito-900); }
+
+/* ---------- Información ---------- */
+.visor3d__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2rem 3rem;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border-radius: var(--radio);
+  background: var(--fondo);
+}
+
+.visor3d__info h2 { font-size: 1.4rem; }
+.visor3d__info p { color: var(--texto-suave); }
+
+.visor3d__zonas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.visor3d__zonas strong { color: var(--grafito-900); }
+
+.punto {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+}
+
+.punto--trabajo { background: var(--acento); }
+.punto--reuniones { background: #a1a1aa; }
+.punto--descanso { background: #60a5fa; }
+.punto--office { background: #34d399; }
+
+.visor3d__volver { margin-top: 2rem; }
+
+@media (max-width: 720px) {
+  .visor3d__info { grid-template-columns: minmax(0, 1fr); padding: 1.5rem; }
+  .visor3d__barra { padding: 0.8rem; }
+  .visor3d__vista { padding: 0.45rem 0.8rem; font-size: 0.82rem; }
+  .visor3d__lienzo { height: 60vh; min-height: 320px; }
+}

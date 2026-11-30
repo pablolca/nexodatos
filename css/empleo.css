@@ -1,0 +1,309 @@
+/* =========================================================
+   NexoDatos — TRABAJA CON NOSOTROS (paginas/empleo.html)
+
+   Contiene: tarjetas de beneficios, formulario de candidatura,
+   tarjetas de departamento, chips de modalidad y subida de CV.
+   ========================================================= */
+
+/* =========================================================
+   Trabaja con nosotros
+   ========================================================= */
+.beneficios {
+  list-style: none;
+  margin: 0 0 3rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.beneficio {
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+.beneficio__icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: var(--grafito-900);
+  color: var(--acento);
+}
+
+.beneficio h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.beneficio p { margin: 0; font-size: 0.93rem; color: var(--texto-suave); }
+
+/* Tarjeta del formulario (versión clara) */
+.candidatura {
+  padding: 2.5rem;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+}
+
+.candidatura__bloque {
+  margin: 0 0 2rem;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.candidatura__bloque legend {
+  margin-bottom: 1rem;
+  font: 700 1.2rem var(--fuente-titulos);
+  color: var(--grafito-900);
+}
+
+.candidatura__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.candidatura .campo label,
+.candidatura .campo__titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--grafito-900);
+}
+
+.candidatura .campo input,
+.candidatura .campo select,
+.candidatura .campo textarea {
+  border: 1px solid var(--borde);
+  background: var(--fondo-alterno);
+  color: var(--texto);
+}
+
+.candidatura .campo input::placeholder,
+.candidatura .campo textarea::placeholder { color: #a8a29e; }
+
+.candidatura .campo input:focus,
+.candidatura .campo select:focus,
+.candidatura .campo textarea:focus {
+  border-color: var(--acento-oscuro);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+  background: var(--fondo);
+}
+
+.candidatura .campo { margin-bottom: 1rem; }
+.candidatura__grid .campo { margin-bottom: 0; }
+
+.candidatura .campo__aviso { color: #dc2626; }
+
+/* Tarjetas de departamento (radio buttons) */
+.departamentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.departamento input,
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.departamento__tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 1.25rem 1.25rem 1.25rem 3rem;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+/* Círculo de selección */
+.departamento__tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  left: 1.1rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #a8a29e;
+  transition: border 0.2s, background 0.2s;
+}
+
+.departamento__tarjeta:hover {
+  border-color: #a8a29e;
+  transform: translateY(-2px);
+}
+
+.departamento input:checked + .departamento__tarjeta {
+  border-color: var(--acento);
+  background: rgba(250, 204, 21, 0.1);
+}
+
+.departamento input:checked + .departamento__tarjeta::before {
+  border: 6px solid var(--grafito-900);
+  background: var(--acento);
+}
+
+.departamento input:focus-visible + .departamento__tarjeta {
+  outline: 3px solid var(--acento-oscuro);
+  outline-offset: 2px;
+}
+
+.departamento__tarjeta strong {
+  font-family: var(--fuente-titulos);
+  color: var(--grafito-900);
+}
+
+.departamento__tarjeta small {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  line-height: 1.45;
+}
+
+.departamento__estado {
+  align-self: flex-start;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--fondo-alterno);
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.departamento__estado--abierto {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.candidatura__aviso-dep { display: block; margin-top: 0.6rem; }
+.candidatura__aviso-dep[hidden] { display: none; }
+
+/* Chips de modalidad */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip span:hover { border-color: #a8a29e; }
+
+.chip input:checked + span {
+  background: var(--grafito-900);
+  border-color: var(--grafito-900);
+  color: var(--acento);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--acento-oscuro);
+  outline-offset: 2px;
+}
+
+/* Zona de subida del CV */
+.subida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2rem 1rem;
+  border: 2px dashed #c4c4c8;
+  border-radius: 12px;
+  background: var(--fondo-alterno);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.subida input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.subida svg { color: var(--acento-oscuro); }
+
+.subida__texto { font-weight: 400 !important; }
+.subida__ayuda { font-size: 0.8rem; color: var(--texto-suave); font-weight: 400; }
+
+.subida:hover,
+.subida--arrastrando {
+  border-color: var(--acento);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.subida:focus-within {
+  outline: 3px solid var(--acento-oscuro);
+  outline-offset: 2px;
+}
+
+.subida--lista {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.subida--lista svg { color: #16a34a; }
+
+.campo--error .subida { border-color: #dc2626; }
+
+.contador-caracteres {
+  align-self: flex-end;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+/* Consentimiento RGPD */
+.consentimiento {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.consentimiento input {
+  margin-top: 0.2rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--grafito-900);
+  flex-shrink: 0;
+}
+
+.consentimiento--error span { color: #dc2626; }
+
+.candidatura__enviar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.candidatura__estado { margin: 0; font-size: 0.95rem; }
+.candidatura__estado--ok { color: #166534; font-weight: 500; }
+.candidatura__estado--error { color: #dc2626; }
+
+.candidatura button[disabled] { opacity: 0.7; cursor: wait; }
+
+@media (max-width: 720px) {
+  .candidatura { padding: 1.5rem; }
+  .candidatura__grid { grid-template-columns: minmax(0, 1fr); }
+}

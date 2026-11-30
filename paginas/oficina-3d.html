@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oficina en 3D | NexoDatos</title>
+  <meta name="description" content="Recorrido 3D interactivo por la oficina de NexoDatos en la calle Comedias de Málaga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos: general (todas las paginas) + chatbot + los propios de esta pagina -->
+  <link rel="stylesheet" href="../css/general.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+  <link rel="stylesheet" href="../css/oficina-3d.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+  <!-- Logotipo: icono para moviles (al guardar la web en la pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="../imagenes/logotipo.jpg">
+  <!-- Vista previa al compartir la web en WhatsApp, LinkedIn, redes sociales... -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablolca.github.io/nexodatos/paginas/oficina-3d.html">
+  <meta property="og:site_name" content="NexoDatos">
+  <meta property="og:title" content="Oficina en 3D | NexoDatos">
+  <meta property="og:image" content="https://pablolca.github.io/nexodatos/imagenes/logotipo-completo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Aviso: proyecto académico (empresa ficticia) -->
+  <div class="aviso-academico" role="note">
+    <strong>Proyecto académico</strong> de 2º DAM · NexoDatos es una empresa ficticia: los formularios no envían datos y no ofrecemos servicios reales.
+  </div>
+
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__inner">
+      <a href="../index.html" class="logo">
+        <!-- Logotipo "Biznaga de datos" -->
+        <span class="logo__icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <g class="logo__petalos" fill="#ffffff">
+              <circle cx="32" cy="12" r="6"/>
+              <circle cx="46.1" cy="17.9" r="6"/>
+              <circle cx="52" cy="32" r="6"/>
+              <circle cx="46.1" cy="46.1" r="6"/>
+              <circle cx="32" cy="52" r="6"/>
+              <circle cx="17.9" cy="46.1" r="6"/>
+              <circle cx="12" cy="32" r="6"/>
+              <circle cx="17.9" cy="17.9" r="6"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#facc15"/>
+            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+          </svg>
+        </span>
+        NexoDatos
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-boton" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <a href="../index.html#servicios">Servicios</a>
+        <a href="../index.html#proceso">Cómo trabajamos</a>
+        <a href="../index.html#equipo">Equipo</a>
+        <a href="../index.html#ubicacion">Ubicación</a>
+        <a href="empleo.html">Empleo</a>
+        <a href="../index.html#contacto" class="boton boton--pequeno">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ CABECERA DE PAGINA ============ -->
+    <section class="pagina-hero">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Estás en"><a href="../index.html">Inicio</a><span aria-hidden="true">/</span><a href="../index.html#ubicacion">Ubicación</a><span aria-hidden="true">/</span>Oficina en 3D</nav>
+        <h1>Nuestra oficina <span>en 3D</span></h1>
+        <p>Recorre la oficina de la calle Comedias antes de visitarnos: gira el modelo, acércate y descubre cada zona.</p>
+      </div>
+    </section>
+
+    <!-- ============ VISOR 3D (js/oficina-3d.js) ============ -->
+    <section class="seccion seccion--alterna seccion--pegada">
+      <div class="contenedor">
+        <div class="visor3d">
+          <div class="visor3d__barra" role="toolbar" aria-label="Vistas de la oficina">
+            <div class="visor3d__vistas">
+              <button type="button" class="visor3d__vista activa" data-vista="general">Vista general</button>
+              <button type="button" class="visor3d__vista" data-vista="trabajo">Zona de trabajo</button>
+              <button type="button" class="visor3d__vista" data-vista="reuniones">Sala de reuniones</button>
+              <button type="button" class="visor3d__vista" data-vista="descanso">Descanso</button>
+              <button type="button" class="visor3d__vista" data-vista="planta">Desde arriba</button>
+            </div>
+            <div class="visor3d__opciones">
+              <label class="visor3d__opcion"><input type="checkbox" id="op-paredes" checked> Paredes bajas</label>
+              <label class="visor3d__opcion"><input type="checkbox" id="op-etiquetas" checked> Etiquetas</label>
+              <label class="visor3d__opcion"><input type="checkbox" id="op-girar"> Girar sola</label>
+            </div>
+          </div>
+
+          <div class="visor3d__lienzo" id="visor3d">
+            <p class="visor3d__cargando" id="visor3d-estado">Cargando la oficina en 3D…</p>
+          </div>
+
+          <p class="visor3d__ayuda">
+            <strong>Ratón:</strong> arrastra para girar · rueda para acercar · botón derecho para desplazar.
+            <strong>Móvil:</strong> un dedo para girar · dos dedos para acercar.
+          </p>
+        </div>
+
+        <div class="visor3d__info">
+          <div>
+            <h2>¿Qué estás viendo?</h2>
+            <p>Un modelo orientativo de nuestra oficina de 51 m² en una entreplanta de la calle Comedias, recreado a partir de las fotos del local. Las medidas son aproximadas.</p>
+          </div>
+          <ul class="visor3d__zonas">
+            <li><span class="punto punto--trabajo"></span><strong>Zona de trabajo:</strong> planta diáfana con ventanas a la calle, dos puestos con doble monitor, armario rack y pared de pizarra.</li>
+            <li><span class="punto punto--reuniones"></span><strong>Sala de reuniones:</strong> mesa para 3–4 personas donde recibimos a los clientes.</li>
+            <li><span class="punto punto--descanso"></span><strong>Descanso:</strong> sofá y zona de espera, separada por una estantería.</li>
+            <li><span class="punto punto--office"></span><strong>Office, entrada y aseos:</strong> encimera con nevera junto a la puerta y dos aseos.</li>
+          </ul>
+        </div>
+
+        <a href="../index.html#ubicacion" class="boton visor3d__volver">← Volver a la ubicación</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__inner">
+      <p class="pie__eslogan">Hacemos florecer tus datos</p>
+      <p><strong>NexoDatos</strong> · Migración y bases de datos para PYMES · Málaga</p>
+      <p>Fundada por
+        <a href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">Pablo León Cabezas</a>
+        (<a href="https://github.com/pablolca" target="_blank" rel="noopener">GitHub</a>)
+        y
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">Andrés Rosado Peinado</a>
+        (<a href="https://github.com/arosadodev" target="_blank" rel="noopener">GitHub</a>)
+      </p>
+      <nav class="pie__enlaces" aria-label="Enlaces legales">
+        <a href="empleo.html">Trabaja con nosotros</a>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <button type="button" class="pie__preferencias" data-abrir-cookies>Configurar cookies</button>
+      </nav>
+      <p class="pie__copy">© <span id="anio">2026</span> NexoDatos. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- three.js para el modelo 3D (necesita conexion a internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/renderers/CSS2DRenderer.js"></script>
+  <script src="../js/oficina-3d.js" defer></script>
+  <script src="../js/cookies.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+
+</body>
+</html>

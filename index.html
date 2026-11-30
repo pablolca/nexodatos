@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexoDatos | Hacemos florecer tus datos</title>
+  <meta name="description" content="Auditoría, migración, desarrollo y mantenimiento de bases de datos para PYMES en Málaga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos: general (todas las paginas) + chatbot + los propios de esta pagina -->
+  <link rel="stylesheet" href="css/general.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+  <!-- Logotipo: icono para moviles (al guardar la web en la pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="imagenes/logotipo.jpg">
+  <!-- Vista previa al compartir la web en WhatsApp, LinkedIn, redes sociales... -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablolca.github.io/nexodatos/">
+  <meta property="og:site_name" content="NexoDatos">
+  <meta property="og:title" content="NexoDatos | Hacemos florecer tus datos">
+  <meta property="og:image" content="https://pablolca.github.io/nexodatos/imagenes/logotipo-completo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Aviso: proyecto académico (empresa ficticia) -->
+  <div class="aviso-academico" role="note">
+    <strong>Proyecto académico</strong> de 2º DAM · NexoDatos es una empresa ficticia: los formularios no envían datos y no ofrecemos servicios reales.
+  </div>
+
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__inner">
+      <a href="#inicio" class="logo">
+        <!-- Logotipo "Biznaga de datos" -->
+        <span class="logo__icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <g class="logo__petalos" fill="#ffffff">
+              <circle cx="32" cy="12" r="6"/>
+              <circle cx="46.1" cy="17.9" r="6"/>
+              <circle cx="52" cy="32" r="6"/>
+              <circle cx="46.1" cy="46.1" r="6"/>
+              <circle cx="32" cy="52" r="6"/>
+              <circle cx="17.9" cy="46.1" r="6"/>
+              <circle cx="12" cy="32" r="6"/>
+              <circle cx="17.9" cy="17.9" r="6"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#facc15"/>
+            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+          </svg>
+        </span>
+        NexoDatos
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-boton" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="paginas/empleo.html">Empleo</a>
+        <a href="#contacto" class="boton boton--pequeno">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="hero">
+      <!-- Formas de fondo animadas -->
+      <div class="hero__fondo" aria-hidden="true">
+        <span class="burbuja burbuja--1"></span>
+        <span class="burbuja burbuja--2"></span>
+        <span class="burbuja burbuja--3"></span>
+      </div>
+      <div class="contenedor hero__inner">
+        <div class="hero__texto">
+          <p class="etiqueta">Consultoría de datos · Málaga</p>
+          <h1>Hacemos florecer<br><span>tus datos.</span></h1>
+          <p class="hero__lead">
+            Ayudamos a las PYMES malagueñas a dejar atrás las libretas y las hojas de Excel.
+            Analizamos, migramos y optimizamos tus bases de datos para que trabajes de forma
+            más eficiente, a un precio pensado para empresas pequeñas.
+          </p>
+          <div class="hero__acciones">
+            <a href="#contacto" class="boton">Pide tu auditoría gratuita</a>
+            <a href="#servicios" class="boton boton--secundario">Ver servicios</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="tarjeta-flujo">
+            <div class="flujo__item flujo__item--antes">
+              <span class="flujo__titulo">Antes</span>
+              <span>Excel sueltos</span>
+              <span>Libretas</span>
+              <span>Datos duplicados</span>
+            </div>
+            <div class="flujo__flecha">
+              <span class="flujo__punto"></span>
+              <span class="flujo__punto"></span>
+              <span class="flujo__punto"></span>
+            </div>
+            <div class="flujo__item flujo__item--despues">
+              <span class="flujo__titulo">Después</span>
+              <span>Base de datos única</span>
+              <span>Copias de seguridad</span>
+              <span>Consultas rápidas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CINTA DE TECNOLOGÍAS (se desplaza sola) ============ -->
+    <div class="cinta" aria-label="Tecnologías con las que trabajamos">
+      <div class="cinta__pista">
+        <!-- El contenido se repite dos veces para que el bucle sea continuo -->
+        <span>MySQL</span><span>PostgreSQL</span><span>SQL Server</span><span>Oracle</span>
+        <span>MongoDB</span><span>Firebase</span><span>SQLite</span><span>MariaDB</span>
+        <span>Excel → SQL</span><span>Copias de seguridad</span><span>Cloud</span>
+        <span aria-hidden="true">MySQL</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">SQL Server</span><span aria-hidden="true">Oracle</span>
+        <span aria-hidden="true">MongoDB</span><span aria-hidden="true">Firebase</span><span aria-hidden="true">SQLite</span><span aria-hidden="true">MariaDB</span>
+        <span aria-hidden="true">Excel → SQL</span><span aria-hidden="true">Copias de seguridad</span><span aria-hidden="true">Cloud</span>
+      </div>
+    </div>
+
+    <!-- ============ CIFRAS (los números cuentan al aparecer) ============ -->
+    <section class="cifras">
+      <div class="contenedor cifras__grid">
+        <div class="cifra">
+          <strong><span class="contador" data-hasta="0">0</span> €</strong>
+          <span>Auditoría inicial si contratas la migración</span>
+        </div>
+        <div class="cifra">
+          <strong><span class="contador" data-hasta="2500">0</span> €</strong>
+          <span>Migraciones completas desde</span>
+        </div>
+        <div class="cifra">
+          <strong><span class="contador" data-hasta="150">0</span> €/mes</strong>
+          <span>Mantenimiento continuo desde</span>
+        </div>
+        <div class="cifra">
+          <strong><span class="contador" data-hasta="100">0</span> %</strong>
+          <span>Enfocados en PYMES</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section id="servicios" class="seccion">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">Carta de servicios</p>
+          <h2>Todo lo que tu empresa necesita para gestionar sus datos</h2>
+          <p>Una oferta clara y accesible, con precios cerrados y sin sorpresas.</p>
+        </header>
+
+        <div class="servicios__grid">
+          <article class="servicio">
+            <span class="servicio__num">01</span>
+            <h3>Auditoría y diagnóstico de datos</h3>
+            <p>Analizamos cómo gestiona tu empresa la información hoy. Identificamos cuellos de botella, riesgos de pérdida de datos y oportunidades de mejora.</p>
+            <p class="servicio__precio">Gratis <small>o con descuento si contratas la migración</small></p>
+          </article>
+
+          <article class="servicio servicio--destacado">
+            <span class="servicio__num">02</span>
+            <span class="servicio__badge">Más solicitado</span>
+            <h3>Migración integral de datos</h3>
+            <p>Trasladamos toda tu información desde sistemas antiguos a bases de datos relacionales o NoSQL modernas y seguras.</p>
+            <p class="servicio__precio">2.500 € – 3.000 € <small>proyecto cerrado, según volumen</small></p>
+          </article>
+
+          <article class="servicio">
+            <span class="servicio__num">03</span>
+            <h3>Bases de datos a medida</h3>
+            <p>Diseñamos una arquitectura de datos desde cero, en la nube o en servidores locales, adaptada a tu negocio.</p>
+            <p class="servicio__precio">Desde 3.500 € <small>según complejidad</small></p>
+          </article>
+
+          <article class="servicio">
+            <span class="servicio__num">04</span>
+            <h3>Mantenimiento y optimización</h3>
+            <p>Soporte técnico mensual, copias de seguridad, monitorización del rendimiento y ajuste de consultas para que todo vaya siempre rápido.</p>
+            <p class="servicio__precio">150 € – 400 € <small>/ mes</small></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POR QUÉ NOSOTROS ============ -->
+    <section class="seccion seccion--alterna">
+      <div class="contenedor ventajas">
+        <div class="ventajas__intro">
+          <p class="etiqueta">¿Por qué NexoDatos?</p>
+          <h2>Pensados para empresas como la tuya</h2>
+          <p>
+            Hoy cualquier empresa necesita digitalizar su información para ser competitiva.
+            Las grandes consultoras trabajan con presupuestos de multinacional;
+            nosotros ajustamos márgenes para que una PYME también pueda dar el salto.
+          </p>
+        </div>
+        <ul class="ventajas__lista">
+          <li>
+            <h3>Precios por debajo del mercado</h3>
+            <p>Proyectos de migración muy por debajo de los rangos habituales del sector en Málaga.</p>
+          </li>
+          <li>
+            <h3>Proyectos a tu escala</h3>
+            <p>Una PYME no maneja el volumen de datos de una multinacional. Diseñamos soluciones proporcionadas.</p>
+          </li>
+          <li>
+            <h3>Trato cercano</h3>
+            <p>Somos un equipo pequeño y local: hablas siempre con quien hace el trabajo.</p>
+          </li>
+          <li>
+            <h3>Seguridad ante todo</h3>
+            <p>Copias de seguridad físicas y locales durante todo el proceso de migración.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROCESO ============ -->
+    <section id="proceso" class="seccion">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">Cómo trabajamos</p>
+          <h2>De la libreta a la base de datos en cuatro pasos</h2>
+        </header>
+
+        <ol class="proceso">
+          <li class="paso">
+            <span class="paso__num">1</span>
+            <h3>Analizamos</h3>
+            <p>Estudiamos cómo guardas y usas tus datos actualmente.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num">2</span>
+            <h3>Diseñamos</h3>
+            <p>Proponemos la estructura de datos que mejor se adapta a tu negocio.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num">3</span>
+            <h3>Migramos</h3>
+            <p>Trasladamos la información sin pérdidas y con copias de seguridad.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num">4</span>
+            <h3>Mantenemos</h3>
+            <p>Monitorizamos y optimizamos para que el sistema siga siendo rápido.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPO ============ -->
+    <section id="equipo" class="seccion seccion--alterna">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">Equipo fundador</p>
+          <h2>Quiénes somos</h2>
+          <p>Dos desarrolladores de aplicaciones multiplataforma con ganas de ayudar a las empresas de Málaga a dar el salto digital.</p>
+        </header>
+
+        <div class="equipo__grid">
+          <!-- Las fotos están en la carpeta "imagenes". Al pulsar la foto se abre la ficha ampliada (js/main.js). -->
+          <article class="miembro">
+            <button type="button" class="miembro__foto" data-ficha aria-label="Ver ficha de Pablo León Cabezas">
+              <span class="miembro__iniciales" aria-hidden="true">PL</span>
+              <img src="imagenes/pablo.jpg" alt="Foto de Pablo León Cabezas" class="miembro__img miembro__img--pablo" loading="lazy" onerror="this.remove()">
+            </button>
+            <h3>Pablo León Cabezas</h3>
+            <p class="miembro__rol">Cofundador</p>
+            <p class="miembro__desc">Desarrollo de aplicaciones multiplataforma, diseño y migración de bases de datos.</p>
+            <div class="miembro__redes">
+              <a class="red red--linkedin" href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+              <a class="red red--github" href="https://github.com/pablolca" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <article class="miembro">
+            <button type="button" class="miembro__foto" data-ficha aria-label="Ver ficha de Andrés Rosado Peinado">
+              <span class="miembro__iniciales" aria-hidden="true">AR</span>
+              <img src="imagenes/andres.jpg" alt="Foto de Andrés Rosado Peinado" class="miembro__img miembro__img--andres" loading="lazy" onerror="this.remove()">
+            </button>
+            <h3>Andrés Rosado Peinado</h3>
+            <p class="miembro__rol">Cofundador</p>
+            <p class="miembro__desc">Desarrollo de aplicaciones multiplataforma, análisis de datos y atención al cliente.</p>
+            <div class="miembro__redes">
+              <a class="red red--linkedin" href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+              <a class="red red--github" href="https://github.com/arosadodev" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+                GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section id="ubicacion" class="seccion">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <p class="etiqueta">Dónde estamos</p>
+          <h2>En pleno centro de Málaga</h2>
+          <p>Nuestra oficina está en la calle Comedias, una calle peatonal del centro histórico rodeada de actividad comercial y profesional y muy bien conectada en transporte público.</p>
+        </header>
+
+        <div class="ubicacion">
+          <div class="ubicacion__datos">
+            <h3>Nuestra oficina</h3>
+            <address class="direccion">
+              <span class="direccion__titulo">NexoDatos</span>
+              <span>Calle Comedias (entreplanta)</span>
+              <span>Centro histórico · 29008 Málaga</span>
+            </address>
+
+            <ul class="ubicacion__info">
+              <li><strong>Horario:</strong> Lunes a viernes, 9:00 – 18:00</li>
+              <li><strong>Teléfono:</strong> <a href="tel:+34000000000">+34 000 000 000</a></li>
+              <li><strong>Email:</strong> <a href="mailto:info@nexodatos.es">info@nexodatos.es</a></li>
+              <li><strong>Cómo llegar:</strong> zona peatonal; recomendamos venir en transporte público o aparcar en los parkings cercanos.</li>
+            </ul>
+
+            <a class="boton boton--pequeno ubicacion__boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Comedias%2C+29008+M%C3%A1laga" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+
+          <!-- ====== MAPA (Google Maps) ======
+               Google Maps instala cookies, así que no se carga hasta que el visitante
+               acepta la categoría "externos" (js/cookies.js). -->
+          <div class="ubicacion__mapa nd-externo" data-nd-externo="externos">
+            <iframe data-cookie-categoria="externos"
+                    data-cookie-src="https://maps.google.com/maps?q=Calle%20Comedias%2C%2029008%20M%C3%A1laga&amp;z=17&amp;output=embed"
+                    title="Mapa de la oficina de NexoDatos en la calle Comedias, Málaga"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+            <div class="nd-externo__aviso">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/>
+                <circle cx="12" cy="9.5" r="2.5"/>
+              </svg>
+              <p><strong>Mapa de Google Maps</strong></p>
+              <p>Para ver el mapa necesitamos tu permiso, porque Google Maps usa sus propias cookies.</p>
+              <button type="button" class="boton boton--pequeno" data-permitir-cookies="externos">Aceptar y ver el mapa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====== EL LOCAL ====== -->
+        <div class="planos">
+          <h3>El local</h3>
+
+          <div class="planos__grid">
+            <figure class="local__foto">
+              <img src="imagenes/oficina-interior.jpg" alt="Interior de la oficina: planta diáfana con mesas de trabajo, sillas y monitores" loading="lazy">
+              <figcaption>Interior de la oficina</figcaption>
+            </figure>
+
+            <!-- Plano orientativo recreado a partir de las fotos del anuncio (imagenes/plano-local.svg) -->
+            <figure class="local__plano">
+              <a href="imagenes/plano-local.svg" target="_blank" rel="noopener" title="Ver el plano a tamaño completo">
+                <img src="imagenes/plano-local.svg" alt="Plano de la oficina: zona de trabajo diáfana con ventanas a la calle Comedias y dos puestos, sala de reuniones, zona de descanso, office, entrada y dos aseos" loading="lazy">
+              </a>
+              <figcaption>Plano orientativo y distribución</figcaption>
+            </figure>
+          </div>
+
+          <a href="paginas/oficina-3d.html" class="boton local__boton3d">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+            Ver la oficina en 3D
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section id="contacto" class="seccion seccion--oscura">
+      <div class="contenedor contacto">
+        <div class="contacto__texto">
+          <p class="etiqueta etiqueta--clara">Contacto</p>
+          <h2>¿Hablamos de tus datos?</h2>
+          <p>Cuéntanos cómo trabajas hoy y te preparamos una auditoría gratuita y un presupuesto cerrado, sin compromiso.</p>
+        </div>
+
+        <!-- Formulario de ejemplo: necesita un backend o un servicio de formularios para enviar los datos -->
+        <form class="formulario" action="#" method="post" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+          </div>
+          <div class="campo">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa">
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="campo">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" name="servicio">
+              <option>Auditoría y diagnóstico</option>
+              <option>Migración integral</option>
+              <option>Base de datos a medida</option>
+              <option>Mantenimiento y optimización</option>
+            </select>
+          </div>
+          <div class="campo campo--completo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+          </div>
+          <button type="submit" class="boton campo--completo">Enviar solicitud</button>
+          <p class="formulario__legal campo--completo">Al enviar aceptas nuestra <a href="paginas/privacidad.html">política de privacidad</a>.</p>
+          <p class="formulario__estado campo--completo" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__inner">
+      <p class="pie__eslogan">Hacemos florecer tus datos</p>
+      <p><strong>NexoDatos</strong> · Migración y bases de datos para PYMES · Málaga</p>
+      <p>Fundada por
+        <a href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">Pablo León Cabezas</a>
+        (<a href="https://github.com/pablolca" target="_blank" rel="noopener">GitHub</a>)
+        y
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">Andrés Rosado Peinado</a>
+        (<a href="https://github.com/arosadodev" target="_blank" rel="noopener">GitHub</a>)
+      </p>
+      <nav class="pie__enlaces" aria-label="Enlaces legales">
+        <a href="paginas/empleo.html">Trabaja con nosotros</a>
+        <a href="paginas/privacidad.html">Política de privacidad</a>
+        <a href="paginas/aviso-legal.html">Aviso legal</a>
+        <button type="button" class="pie__preferencias" data-abrir-cookies>Configurar cookies</button>
+      </nav>
+      <p class="pie__copy">© <span id="anio">2026</span> NexoDatos. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============ FICHA AMPLIADA DEL EQUIPO (la rellena js/main.js) ============ -->
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+    <button type="button" class="ficha__cerrar" aria-label="Cerrar">×</button>
+    <img class="ficha__img" src="" alt="">
+    <div class="ficha__cuerpo">
+      <h3 id="ficha-nombre"></h3>
+      <p class="miembro__rol ficha__rol"></p>
+      <p class="ficha__desc"></p>
+      <div class="miembro__redes ficha__redes"></div>
+    </div>
+  </dialog>
+
+  <script src="js/cookies.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+
+</body>
+</html>

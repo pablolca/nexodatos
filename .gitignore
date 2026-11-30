@@ -1,0 +1,7 @@
+# Material del proyecto de empresa que no forma parte de la web
+documentacion/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
