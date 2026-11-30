@@ -1,4 +1,4 @@
-# NexoDatos · Web corporativa
+# NexoDatos · Web corporativa (Supuesto para asignatura IPE)
 
 *Hacemos florecer tus datos.*
 
