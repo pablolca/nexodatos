@@ -5,6 +5,17 @@
 Web de NexoDatos, empresa de Málaga especializada en migración, desarrollo y mantenimiento de bases de datos para PYMES.
 Proyecto de empresa de **Pablo León Cabezas** y **Andrés Rosado Peinado**.
 
+> [!NOTE]
+> **Uso de inteligencia artificial.** La idea de la empresa y de esta web es original nuestra, pero la web se ha desarrollado en gran medida con ayuda de herramientas de IA:
+>
+> | Parte | Autoría |
+> |---|---|
+> | **HTML** | Hecho a mano |
+> | **CSS** | Parcialmente con IA |
+> | **JavaScript** | Prácticamente íntegro con IA |
+>
+> NexoDatos es una empresa ficticia creada como proyecto académico de 2º DAM.
+
 ## Estructura del proyecto
 
 ```
