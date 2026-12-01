@@ -489,6 +489,79 @@
   new ResizeObserver(ajustarTamano).observe(contenedor);
   ajustarTamano();
 
+  /* ---------- Modo ampliado: el visor se abre en una ventana emergente ----------
+     Se mueve el visor completo (barra, lienzo y ayuda) dentro de un <dialog>.
+     Al cerrarlo (×, Esc o clic fuera) vuelve a su sitio en la página. */
+  var visor = contenedor.closest('.visor3d');
+  var botonAmpliar = document.getElementById('visor3d-ampliar');
+
+  // El lienzo puede recibir el foco: con él activo, las flechas del teclado mueven la vista
+  contenedor.tabIndex = 0;
+  contenedor.setAttribute('aria-label', 'Modelo 3D de la oficina. Usa el ratón o las flechas para moverte.');
+  if (controles.listenToKeyEvents) controles.listenToKeyEvents(contenedor);
+
+  if (visor && botonAmpliar && typeof HTMLDialogElement === 'function') {
+    var modal = document.createElement('dialog');
+    modal.className = 'visor3d-modal';
+    modal.setAttribute('aria-label', 'Oficina en 3D ampliada');
+    modal.innerHTML = '<div class="visor3d-modal__cuerpo"></div>';
+    document.body.appendChild(modal);
+
+    // La × se coloca dentro de la barra de vistas para no gastar altura en otra barra
+    var botonCerrar = document.createElement('button');
+    botonCerrar.type = 'button';
+    botonCerrar.className = 'visor3d-modal__cerrar';
+    botonCerrar.setAttribute('aria-label', 'Cerrar la vista ampliada');
+    botonCerrar.title = 'Cerrar (Esc)';
+    botonCerrar.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    botonCerrar.addEventListener('click', function () { cerrarAmpliado(); });
+    var barra = visor.querySelector('.visor3d__barra');
+
+    var cuerpo = modal.querySelector('.visor3d-modal__cuerpo');
+    var huecoOriginal = document.createComment('posicion original del visor 3D');
+    var textoBoton = botonAmpliar.querySelector('span');
+
+    function abrirAmpliado() {
+      visor.parentNode.insertBefore(huecoOriginal, visor);
+      cuerpo.appendChild(visor);
+      barra.appendChild(botonCerrar);
+      visor.classList.add('visor3d--ampliado');
+      textoBoton.textContent = 'Reducir';
+      botonAmpliar.setAttribute('aria-label', 'Volver al tamaño normal');
+      modal.showModal();
+      document.documentElement.classList.add('visor-abierto');
+      contenedor.focus({ preventScroll: true });   // el foco pasa al modelo 3D
+    }
+
+    // Devuelve el visor a su sitio. Es seguro llamarla varias veces.
+    function alCerrar() {
+      if (!huecoOriginal.parentNode) return;   // ya estaba en su sitio
+      huecoOriginal.parentNode.insertBefore(visor, huecoOriginal);
+      huecoOriginal.remove();
+      botonCerrar.remove();
+      visor.classList.remove('visor3d--ampliado');
+      textoBoton.textContent = 'Ampliar';
+      botonAmpliar.removeAttribute('aria-label');
+      document.documentElement.classList.remove('visor-abierto');
+      botonAmpliar.focus({ preventScroll: true });
+    }
+
+    // Cierra la ventana y recoloca el visor en el momento, sin esperar al evento "close"
+    function cerrarAmpliado() {
+      if (modal.open) modal.close();
+      alCerrar();
+    }
+
+    botonAmpliar.addEventListener('click', function () {
+      if (modal.open) cerrarAmpliado(); else abrirAmpliado();
+    });
+    modal.addEventListener('click', function (e) { if (e.target === modal) cerrarAmpliado(); });   // clic en el fondo
+    modal.addEventListener('cancel', function (e) { e.preventDefault(); cerrarAmpliado(); });       // tecla Esc
+    modal.addEventListener('close', alCerrar);   // por si el navegador la cierra por otra vía
+  } else if (botonAmpliar) {
+    botonAmpliar.hidden = true;   // navegador sin soporte de <dialog>
+  }
+
   function suavizar(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function bucle(ahora) {
