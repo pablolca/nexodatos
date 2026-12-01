@@ -155,6 +155,47 @@
     });
   }
 
+  /* ---------- 4b. Visor de imágenes emergente ----------
+     Cualquier enlace con data-ampliar abre su imagen en un pop-up
+     dentro de la página. Se cierra con la ×, con Esc o pulsando fuera. */
+  var visor = document.getElementById('visor-imagen');
+
+  if (visor && typeof visor.showModal === 'function') {
+    var visorImg = visor.querySelector('.visor-imagen__img');
+    var visorTitulo = visor.querySelector('.visor-imagen__titulo');
+
+    document.querySelectorAll('[data-ampliar]').forEach(function (enlace) {
+      enlace.addEventListener('click', function (e) {
+        e.preventDefault();
+        var miniatura = enlace.querySelector('img');
+        var pie = enlace.closest('figure') && enlace.closest('figure').querySelector('figcaption');
+        // Las fotos no se estiran más de 1,6 veces su tamaño real para que no se vean borrosas;
+        // las imágenes vectoriales (SVG, como el plano) pueden ocupar todo el ancho.
+        var esVectorial = /\.svg$/i.test(enlace.getAttribute('href'));
+        visorImg.style.maxWidth = '';
+        visorImg.onload = function () {
+          if (!esVectorial && visorImg.naturalWidth) visorImg.style.maxWidth = Math.round(visorImg.naturalWidth * 1.6) + 'px';
+        };
+        visorImg.src = enlace.getAttribute('href');
+        visorImg.alt = miniatura ? miniatura.alt : '';
+        visorTitulo.textContent = pie ? pie.textContent : '';
+        visor.showModal();
+        document.documentElement.classList.add('visor-abierto');   // evita que la página se desplace detrás
+      });
+    });
+
+    visor.querySelector('.visor-imagen__cerrar').addEventListener('click', function () { visor.close(); });
+
+    // Cerrar al pulsar fuera de la imagen (en el fondo oscuro)
+    visor.addEventListener('click', function (e) {
+      if (e.target === visor || e.target.classList.contains('visor-imagen__contenido')) visor.close();
+    });
+
+    visor.addEventListener('close', function () {
+      document.documentElement.classList.remove('visor-abierto');
+    });
+  }
+
   /* ---------- 5. Formulario de contacto ----------
      Nota: la web no tiene servidor, así que el formulario solo valida y muestra
      un mensaje. Para recibir los mensajes de verdad hay que conectarlo a un

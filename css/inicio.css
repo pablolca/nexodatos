@@ -543,6 +543,15 @@ button.miembro__foto:focus-visible {
 /* Foto del interior */
 .local__foto { margin: 0; }
 
+.local__foto a { display: block; cursor: zoom-in; }
+
+.local__foto img { transition: box-shadow 0.2s, transform 0.2s; }
+
+.local__foto a:hover img {
+  box-shadow: var(--sombra);
+  transform: translateY(-2px);
+}
+
 /* La foto y el plano tienen la misma proporción para quedar alineados */
 .local__foto img {
   aspect-ratio: 10 / 7;
@@ -552,7 +561,7 @@ button.miembro__foto:focus-visible {
 
 .local__plano { margin: 0; }
 
-.local__plano a { display: block; }
+.local__plano a { display: block; cursor: zoom-in; }
 
 .local__plano img {
   aspect-ratio: 10 / 7;
@@ -566,6 +575,92 @@ button.miembro__foto:focus-visible {
   align-items: center;
   gap: 0.5rem;
   margin-top: 1.75rem;
+}
+
+/* ---------- Visor de imágenes emergente (plano ampliado) ---------- */
+.visor-imagen {
+  width: min(1200px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.visor-imagen[open] {
+  display: flex;
+  flex-direction: column;
+  animation: visor-entrar 0.25s ease-out;
+}
+
+.visor-imagen::backdrop {
+  background: rgba(24, 24, 27, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes visor-entrar {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.visor-imagen__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.8rem 0.7rem 1.4rem;
+  background: var(--grafito-900);
+  color: #fff;
+}
+
+.visor-imagen__titulo {
+  margin: 0;
+  font: 600 1rem var(--fuente-titulos);
+}
+
+.visor-imagen__cerrar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.visor-imagen__cerrar:hover { background: var(--acento-hover); transform: rotate(90deg); }
+.visor-imagen__cerrar:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.visor-imagen__contenido {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.visor-imagen__img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 32px - 62px - 2rem);   /* alto de pantalla menos la barra */
+  object-fit: contain;
+  cursor: default;
+}
+
+/* Mientras el visor está abierto, la página de detrás no se desplaza */
+.visor-abierto { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .visor-imagen { width: calc(100% - 16px); max-height: calc(100vh - 16px); }
+  .visor-imagen__contenido { padding: 0.5rem; }
+  .visor-imagen__img { max-height: calc(100vh - 16px - 62px - 1rem); }
 }
 
 .local__plano a:hover img {

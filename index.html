@@ -372,13 +372,17 @@
 
           <div class="planos__grid">
             <figure class="local__foto">
-              <img src="imagenes/oficina-interior.jpg" alt="Interior de la oficina: planta diáfana con mesas de trabajo, sillas y monitores" loading="lazy">
+              <!-- data-ampliar: al pulsar se abre en el visor emergente (js/main.js) -->
+              <a href="imagenes/oficina-interior.jpg" data-ampliar title="Ver la foto a tamaño completo" aria-label="Ampliar la foto del interior de la oficina">
+                <img src="imagenes/oficina-interior.jpg" alt="Interior de la oficina: planta diáfana con mesas de trabajo, sillas y monitores" loading="lazy">
+              </a>
               <figcaption>Interior de la oficina</figcaption>
             </figure>
 
             <!-- Plano orientativo recreado a partir de las fotos del anuncio (imagenes/plano-local.svg) -->
             <figure class="local__plano">
-              <a href="imagenes/plano-local.svg" target="_blank" rel="noopener" title="Ver el plano a tamaño completo">
+              <!-- data-ampliar: al pulsar se abre en el visor emergente (js/main.js). Sin JS, abre la imagen. -->
+              <a href="imagenes/plano-local.svg" data-ampliar title="Ver el plano a tamaño completo" aria-label="Ampliar el plano de la oficina">
                 <img src="imagenes/plano-local.svg" alt="Plano de la oficina: zona de trabajo diáfana con ventanas a la calle Comedias y dos puestos, sala de reuniones, zona de descanso, office, entrada y dos aseos" loading="lazy">
               </a>
               <figcaption>Plano orientativo y distribución</figcaption>
@@ -469,6 +473,19 @@
       <p class="miembro__rol ficha__rol"></p>
       <p class="ficha__desc"></p>
       <div class="miembro__redes ficha__redes"></div>
+    </div>
+  </dialog>
+
+  <!-- ============ VISOR DE IMÁGENES EMERGENTE (lo abre js/main.js con data-ampliar) ============ -->
+  <dialog class="visor-imagen" id="visor-imagen" aria-label="Imagen ampliada">
+    <div class="visor-imagen__barra">
+      <p class="visor-imagen__titulo" id="visor-imagen-titulo"></p>
+      <button type="button" class="visor-imagen__cerrar" aria-label="Cerrar la imagen" title="Cerrar (Esc)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="visor-imagen__contenido">
+      <img class="visor-imagen__img" alt="">
     </div>
   </dialog>
 
