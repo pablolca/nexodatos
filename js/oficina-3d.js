@@ -519,15 +519,21 @@
 
     var cuerpo = modal.querySelector('.visor3d-modal__cuerpo');
     var huecoOriginal = document.createComment('posicion original del visor 3D');
-    var textoBoton = botonAmpliar.querySelector('span');
+    // El botón solo lleva icono: "ampliar" (flechas hacia fuera) o "reducir" (flechas hacia dentro)
+    var ICONO_AMPLIAR = botonAmpliar.innerHTML;
+    var ICONO_REDUCIR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+    function iconoBoton(ampliado) {
+      botonAmpliar.innerHTML = ampliado ? ICONO_REDUCIR : ICONO_AMPLIAR;
+      botonAmpliar.setAttribute('aria-label', ampliado ? 'Volver al tamaño normal' : 'Ampliar el modelo 3D');
+      botonAmpliar.title = ampliado ? 'Reducir' : 'Ampliar';
+    }
 
     function abrirAmpliado() {
       visor.parentNode.insertBefore(huecoOriginal, visor);
       cuerpo.appendChild(visor);
       barra.appendChild(botonCerrar);
       visor.classList.add('visor3d--ampliado');
-      textoBoton.textContent = 'Reducir';
-      botonAmpliar.setAttribute('aria-label', 'Volver al tamaño normal');
+      iconoBoton(true);
       modal.showModal();
       document.documentElement.classList.add('visor-abierto');
       contenedor.focus({ preventScroll: true });   // el foco pasa al modelo 3D
@@ -540,8 +546,7 @@
       huecoOriginal.remove();
       botonCerrar.remove();
       visor.classList.remove('visor3d--ampliado');
-      textoBoton.textContent = 'Ampliar';
-      botonAmpliar.removeAttribute('aria-label');
+      iconoBoton(false);
       document.documentElement.classList.remove('visor-abierto');
       botonAmpliar.focus({ preventScroll: true });
     }
