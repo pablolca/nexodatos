@@ -251,7 +251,7 @@
   border-top: 1px solid var(--borde);
 }
 
-.visor3d__ayuda strong { color: var(--grafito-900); }
+.visor3d__ayuda strong { color: var(--titulo); }
 
 /* ---------- Información ---------- */
 .visor3d__info {
@@ -277,7 +277,7 @@
   font-size: 0.95rem;
 }
 
-.visor3d__zonas strong { color: var(--grafito-900); }
+.visor3d__zonas strong { color: var(--titulo); }
 
 .punto {
   display: inline-block;

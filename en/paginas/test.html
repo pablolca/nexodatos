@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Modo oscuro: se aplica antes de pintar la pagina para evitar un parpadeo blanco -->
+  <script>(function(){try{var t=localStorage.getItem('nexodatos-tema');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';}document.documentElement.dataset.tema=t;}catch(e){}})();</script>  <link rel="alternate" hreflang="es" href="https://pablolca.github.io/nexodatos/paginas/test.html">
+  <link rel="alternate" hreflang="en" href="https://pablolca.github.io/nexodatos/en/paginas/test.html">
+  <title>Test: What does your business need? | NexoDatos</title>
+  <meta name="description" content="Free 2-minute test: find out which database service your business needs and its level of digital maturity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos: general (todas las paginas) + chatbot + los propios de esta pagina -->
+  <link rel="stylesheet" href="../../css/general.css">
+  <link rel="stylesheet" href="../../css/chatbot.css">
+  <link rel="stylesheet" href="../../css/test.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+  <!-- Logotipo: icono para moviles (al guardar la web en la pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="../../imagenes/logotipo.jpg">
+  <!-- Vista previa al compartir la web en WhatsApp, LinkedIn, redes sociales... -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablolca.github.io/nexodatos/en/paginas/test.html">
+  <meta property="og:site_name" content="NexoDatos">
+  <meta property="og:title" content="Test | NexoDatos">
+  <meta property="og:image" content="https://pablolca.github.io/nexodatos/imagenes/logotipo-completo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Aviso: proyecto académico (empresa ficticia) -->
+  <div class="aviso-academico" role="note">
+    <strong>Academic project</strong> for 2nd year DAM (Multiplatform App Development) · NexoDatos is a fictitious company: the forms don’t send any data and we don’t offer real services.
+  </div>
+
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__inner">
+      <a href="../index.html" class="logo">
+        <!-- Logotipo "Biznaga de datos" -->
+        <span class="logo__icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <g class="logo__petalos" fill="#ffffff">
+              <circle cx="32" cy="12" r="6"/>
+              <circle cx="46.1" cy="17.9" r="6"/>
+              <circle cx="52" cy="32" r="6"/>
+              <circle cx="46.1" cy="46.1" r="6"/>
+              <circle cx="32" cy="52" r="6"/>
+              <circle cx="17.9" cy="46.1" r="6"/>
+              <circle cx="12" cy="32" r="6"/>
+              <circle cx="17.9" cy="17.9" r="6"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#facc15"/>
+            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+          </svg>
+        </span>
+        NexoDatos
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-boton" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <a href="../index.html#servicios">Services</a>
+        <a href="../index.html#proceso">How we work</a>
+        <a href="../index.html#equipo">Team</a>
+        <a href="../index.html#ubicacion">Location</a>
+        <a href="empleo.html">Jobs</a>
+        <a href="../index.html#contacto" class="boton boton--pequeno">Contact</a>
+      </nav>
+      <!-- Idioma y modo oscuro -->
+      <div class="cabecera__acciones">
+        <a class="cabecera__boton" href="../../paginas/test.html" hreflang="es" lang="es" aria-label="Versi&oacute;n en espa&ntilde;ol" title="Versi&oacute;n en espa&ntilde;ol">ES</a>
+        <button type="button" class="cabecera__boton" data-cambiar-tema aria-label="Switch to dark mode">
+          <svg class="tema__luna" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tema__sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ CABECERA DE PAGINA ============ -->
+    <section class="pagina-hero">
+      <div class="contenedor">
+        <nav class="migas" aria-label="You are here"><a href="../index.html">Home</a><span aria-hidden="true">/</span>Test</nav>
+        <h1>What does <span>your business</span> need?</h1>
+        <p>Answer 6 quick questions about how you manage your data and we’ll tell you which service suits you best and what your level of digital maturity is.</p>
+      </div>
+    </section>
+
+    <!-- ============ TEST (lo pinta js/test.js) ============ -->
+    <section class="seccion seccion--alterna seccion--pegada">
+      <div class="contenedor">
+        <div class="test" id="test" aria-live="polite">
+          <div class="test__portada">
+            <ul class="test__datos">
+              <li><strong>6</strong><span>questions</span></li>
+              <li><strong>2</strong><span>minutes</span></li>
+              <li><strong>0</strong><span>data sent</span></li>
+            </ul>
+            <p>The questions come from our market research with SMEs in Málaga. At the end you’ll see the service we recommend, its price and why.</p>
+            <button type="button" class="boton" data-accion="empezar">Start the test</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__inner">
+      <p class="pie__eslogan">We make your data bloom</p>
+      <p><strong>NexoDatos</strong> · Data migration and databases for SMEs · Málaga</p>
+      <p>Founded by
+        <a href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">Pablo León Cabezas</a>
+        (<a href="https://github.com/pablolca" target="_blank" rel="noopener">GitHub</a>)
+        and
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">Andrés Rosado Peinado</a>
+        (<a href="https://github.com/arosadodev" target="_blank" rel="noopener">GitHub</a>)
+      </p>
+      <nav class="pie__enlaces" aria-label="Legal links">
+        <a href="test.html">Test for your business</a>
+        <a href="empleo.html">Work with us</a>
+        <a href="privacidad.html">Privacy policy</a>
+        <a href="aviso-legal.html">Legal notice</a>
+        <button type="button" class="pie__preferencias" data-abrir-cookies>Cookie settings</button>
+      </nav>
+      <p class="pie__copy">© <span id="anio">2026</span> NexoDatos. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/test.js" defer></script>
+  <script src="../../js/cookies.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/chatbot.js" defer></script>
+
+</body>
+</html>

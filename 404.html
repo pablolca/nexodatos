@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    Página 404 (GitHub Pages la muestra para cualquier dirección que no existe).
+    Como puede aparecer en cualquier carpeta (/paginas/..., /en/...), las rutas se
+    calculan desde la raíz del sitio con <base>: en GitHub Pages es /nexodatos/,
+    y en local (abriendo el archivo) es la carpeta donde está este 404.html.
+    Si cambiáis el nombre del repositorio, cambiad también "/nexodatos/".
+  -->
+  <script>(function(){var b=/github\.io$/.test(location.hostname)?'/nexodatos/':'./';document.write('<base href="'+b+'">');})();</script>
+  <script>(function(){try{var t=localStorage.getItem('nexodatos-tema');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';}document.documentElement.dataset.tema=t;}catch(e){}})();</script>
+  <title>Página no encontrada · Page not found | NexoDatos</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/general.css">
+  <link rel="stylesheet" href="css/error404.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+</head>
+<body class="error404">
+
+  <main class="error404__principal">
+    <a href="index.html" class="logo error404__logo" aria-label="NexoDatos, ir al inicio">
+      <span class="logo__icono" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38"><g fill="#fff"><circle cx="32" cy="12" r="6"/><circle cx="46.1" cy="17.9" r="6"/><circle cx="52" cy="32" r="6"/><circle cx="46.1" cy="46.1" r="6"/><circle cx="32" cy="52" r="6"/><circle cx="17.9" cy="46.1" r="6"/><circle cx="12" cy="32" r="6"/><circle cx="17.9" cy="17.9" r="6"/></g><circle cx="32" cy="32" r="9" fill="#facc15"/><rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/></svg>
+      </span>
+      NexoDatos
+    </a>
+
+    <!-- La biznaga del logo pierde un pétalo: la página que falta -->
+    <div class="error404__dibujo" aria-hidden="true">
+      <span class="error404__cifra">4</span>
+      <svg class="error404__flor" viewBox="0 0 64 64">
+        <g fill="#fff">
+          <circle cx="32" cy="12" r="6"/><circle cx="46.1" cy="17.9" r="6"/><circle cx="52" cy="32" r="6"/>
+          <circle cx="32" cy="52" r="6"/><circle cx="17.9" cy="46.1" r="6"/>
+          <circle cx="12" cy="32" r="6"/><circle cx="17.9" cy="17.9" r="6"/>
+          <circle class="error404__petalo" cx="46.1" cy="46.1" r="6"/>
+        </g>
+        <circle cx="32" cy="32" r="9" fill="#facc15"/>
+        <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+      </svg>
+      <span class="error404__cifra">4</span>
+    </div>
+
+    <div class="error404__textos">
+      <section lang="es">
+        <h1>Esta página se nos ha <span>despetalado</span></h1>
+        <p>La dirección que buscas no existe o ha cambiado de sitio. Puede que el enlace esté mal escrito o que la página ya no esté disponible.</p>
+        <div class="error404__botones">
+          <a href="index.html" class="boton">Ir al inicio</a>
+          <a href="paginas/test.html" class="boton boton--secundario">Haz nuestro test</a>
+          <a href="index.html#contacto" class="boton boton--secundario">Contacto</a>
+        </div>
+      </section>
+
+      <section lang="en" class="error404__ingles">
+        <h2>Page not found</h2>
+        <p>The page you are looking for doesn’t exist or has moved.</p>
+        <div class="error404__botones">
+          <a href="en/index.html" class="boton boton--pequeno">Go to the English homepage</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="error404__pie">
+    <p><strong>NexoDatos</strong> · Hacemos florecer tus datos · Proyecto académico de 2º DAM</p>
+  </footer>
+
+</body>
+</html>

@@ -46,7 +46,7 @@
 
 .legal__indice a:hover,
 .legal__indice a.activo {
-  color: var(--grafito-900);
+  color: var(--titulo);
   font-weight: 600;
 }
 
@@ -67,7 +67,7 @@
 .legal__texto h2 { font-size: 1.4rem; }
 .legal__texto p,
 .legal__texto li { color: var(--texto-suave); }
-.legal__texto strong { color: var(--grafito-900); }
+.legal__texto strong { color: var(--titulo); }
 .legal__texto a { color: var(--acento-oscuro); }
 
 /* Botón con aspecto de enlace (abre el panel de cookies) */

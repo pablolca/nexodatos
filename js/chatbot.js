@@ -99,6 +99,67 @@
     '¿Dónde estáis?'
   ];
 
+  var SIN_RESPUESTA = 'No tengo una respuesta para eso. Puedo contarte nuestros servicios, precios, plazos, tecnologías o cómo trabajar con nosotros. Para cualquier otra consulta, escríbenos desde el formulario de contacto o a info@nexodatos.es.';
+
+  /* ---------- Versión en inglés (páginas de la carpeta /en/) ---------- */
+  var EN = document.documentElement.lang === 'en';
+
+  var UI = EN ? {
+    abrir: 'Open the virtual assistant', cerrar: 'Close the virtual assistant', teAyudo: 'Need help?',
+    panel: 'NexoDatos virtual assistant', titulo: 'Biz · NexoDatos Assistant', enLinea: 'Online', escribiendo: 'Typing…',
+    nueva: 'Start a new conversation', nuevaCorta: 'New conversation', placeholder: 'Type your question…', enviar: 'Send',
+    etiquetaEntrada: 'Type your question', bizEscribe: 'Biz is typing',
+    legal: 'AI-generated answers. Please don’t share personal data.', privacidad: 'Privacy',
+    bienvenida: 'Hi! I’m Biz, NexoDatos’ virtual assistant 🌼 Ask me about our services, prices, how we work or how to send us your CV.'
+  } : {
+    abrir: 'Abrir el asistente virtual', cerrar: 'Cerrar el asistente virtual', teAyudo: '¿Te ayudo?',
+    panel: 'Asistente virtual de NexoDatos', titulo: 'Biz · Asistente NexoDatos', enLinea: 'En línea', escribiendo: 'Escribiendo…',
+    nueva: 'Empezar una conversación nueva', nuevaCorta: 'Nueva conversación', placeholder: 'Escribe tu pregunta…', enviar: 'Enviar',
+    etiquetaEntrada: 'Escribe tu pregunta', bizEscribe: 'Biz está escribiendo',
+    legal: 'Respuestas generadas por IA. No compartas datos personales.', privacidad: 'Privacidad',
+    bienvenida: '¡Hola! Soy Biz, el asistente virtual de NexoDatos 🌼 Pregúntame por nuestros servicios, precios, cómo trabajamos o cómo enviarnos tu currículum.'
+  };
+
+  if (EN) {
+    INFO_EMPRESA += '\nThe visitor is on the English version of the website: answer in English (prices in euros, e.g. "€2,500").';
+    SUGERENCIAS = ['What services do you offer?', 'How much does a migration cost?', 'I want to work with you', 'Where are you?'];
+    SIN_RESPUESTA = 'I don’t have an answer for that. I can tell you about our services, prices, timelines, technologies or how to work with us. For anything else, write to us using the contact form or at info@nexodatos.es.';
+    RESPUESTAS_LOCALES = [
+      { claves: ['legal notice', 'terms', 'tax id', 'company details'],
+        texto: 'The company details and the website terms of use are in the Legal notice, linked in the footer.' },
+      { claves: ['how long', 'timeline', 'weeks', 'take'],
+        texto: 'It depends on the amount of data, but a typical SME migration is usually ready in 2 to 4 weeks. After the initial audit we give you a fixed deadline.' },
+      { claves: ['nosql', 'relational', 'sql', 'mongodb', 'mysql', 'postgres'],
+        texto: 'SQL databases (MySQL, PostgreSQL…) store information in related tables and are ideal for well-structured data such as customers, invoices or stock. NoSQL databases (MongoDB, Firebase…) are more flexible and suit changing or very large data. In the audit we recommend the one that best fits your business.' },
+      { claves: ['audit', 'diagnos', 'analysis'],
+        texto: 'In the audit we analyse how you manage your information today, spot bottlenecks and data-loss risks, and suggest improvements. It is free if you then hire the migration.' },
+      { claves: ['maintenance', 'backup', 'security', 'support'],
+        texto: 'With maintenance we take care of technical support, backups, monitoring and query optimisation so your system is always fast. It costs between €150 and €400 per month.' },
+      { claves: ['cloud', 'server'],
+        texto: 'We can set up your database in the cloud or on a local server at your company. We help you choose based on your budget, security and need for remote access.' },
+      { claves: ['price', 'cost', 'how much', 'rate', 'quote', 'budget'],
+        texto: 'Our prices: the initial audit is free if you hire the migration, a full migration costs between €2,500 and €3,000, a custom database starts at €3,500 and maintenance is €150–€400 per month. For a fixed quote, write to us using the contact form.' },
+      { claves: ['service', 'what do you do', 'offer'],
+        texto: 'We offer four services for SMEs: data audit and diagnosis, full data migration, custom database development, and ongoing maintenance and optimisation.' },
+      { claves: ['migrat', 'excel', 'spreadsheet', 'paper'],
+        texto: 'We move your information from Excel, notebooks or old software to a modern, secure database, without losing data and with backups throughout the process. It is a fixed-price project of €2,500 to €3,000.' },
+      { claves: ['job', 'work with', 'career', 'cv', 'resume', 'vacanc', 'internship'],
+        texto: 'You can send us your CV from the "Work with us" page ("Jobs" in the menu). We currently have openings in Database development, Data migration and Internships for vocational or university students.' },
+      { claves: ['where', 'located', 'address', 'office', 'malaga'],
+        texto: 'We are on Calle Comedias (mezzanine floor), in the historic centre of Málaga (29008). It is a pedestrian street, so we recommend coming by public transport. You can find the map in the "Location" section of the homepage.' },
+      { claves: ['contact', 'email', 'phone', 'call', 'hours', 'opening'],
+        texto: 'You can write to us at info@nexodatos.es or use the contact form on the homepage. We are available Monday to Friday, 9:00 to 18:00.' },
+      { claves: ['who', 'founder', 'team', 'pablo', 'andres'],
+        texto: 'NexoDatos was founded by Pablo León Cabezas and Andrés Rosado Peinado, two multiplatform application developers from Málaga.' },
+      { claves: ['privacy', 'personal data', 'gdpr', 'data protection'],
+        texto: 'You will find all the details in our privacy policy, linked in the footer. You can exercise your rights by writing to privacidad@nexodatos.es.' },
+      { claves: ['hello', 'hi ', 'hey', 'good morning', 'good afternoon'],
+        texto: 'Hi! I’m Biz, NexoDatos’ assistant. I can tell you about our services and prices, how we work or how to send us your CV. What do you need?' },
+      { claves: ['thank'],
+        texto: 'You’re welcome! If you need anything else, I’m here.' }
+    ];
+  }
+
   function sinTildes(texto) {
     return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   }
@@ -111,7 +172,7 @@
         if (p.indexOf(r.claves[j]) !== -1) return r.texto;
       }
     }
-    return 'No tengo una respuesta para eso. Puedo contarte nuestros servicios, precios, plazos, tecnologías o cómo trabajar con nosotros. Para cualquier otra consulta, escríbenos desde el formulario de contacto o a info@nexodatos.es.';
+    return SIN_RESPUESTA;
   }
 
   /* ---------- Llamada a la API ---------- */
@@ -185,27 +246,27 @@
   var raiz = document.createElement('div');
   raiz.className = 'chat';
   raiz.innerHTML =
-    '<button type="button" class="chat__lanzador" aria-expanded="false" aria-controls="chat-panel" aria-label="Abrir el asistente virtual">' +
+    '<button type="button" class="chat__lanzador" aria-expanded="false" aria-controls="chat-panel" aria-label="' + UI.abrir + '">' +
       ICONO_LANZADOR +
       '<svg class="chat__icono-cerrar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
-      '<span class="chat__burbuja-aviso">¿Te ayudo?</span>' +
+      '<span class="chat__burbuja-aviso">' + UI.teAyudo + '</span>' +
     '</button>' +
-    '<section class="chat__panel" id="chat-panel" role="dialog" aria-label="Asistente virtual de NexoDatos" hidden>' +
+    '<section class="chat__panel" id="chat-panel" role="dialog" aria-label="' + UI.panel + '" hidden>' +
       '<header class="chat__cabecera">' +
         '<span class="chat__avatar">' + ICONO_LOGO + '</span>' +
-        '<div><strong>Biz · Asistente NexoDatos</strong><span class="chat__estado">En línea</span></div>' +
-        '<button type="button" class="chat__reiniciar" aria-label="Empezar una conversación nueva" title="Nueva conversación">' +
+        '<div><strong>' + UI.titulo + '</strong><span class="chat__estado">' + UI.enLinea + '</span></div>' +
+        '<button type="button" class="chat__reiniciar" aria-label="' + UI.nueva + '" title="' + UI.nuevaCorta + '">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>' +
         '</button>' +
       '</header>' +
       '<div class="chat__mensajes" aria-live="polite"></div>' +
       '<div class="chat__sugerencias"></div>' +
       '<form class="chat__form">' +
-        '<label class="visualmente-oculto" for="chat-entrada">Escribe tu pregunta</label>' +
-        '<input id="chat-entrada" type="text" maxlength="500" autocomplete="off" placeholder="Escribe tu pregunta…">' +
-        '<button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+        '<label class="visualmente-oculto" for="chat-entrada">' + UI.etiquetaEntrada + '</label>' +
+        '<input id="chat-entrada" type="text" maxlength="500" autocomplete="off" placeholder="' + UI.placeholder + '">' +
+        '<button type="submit" aria-label="' + UI.enviar + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
       '</form>' +
-      '<p class="chat__legal">Respuestas generadas por IA. No compartas datos personales. <a href="' + RUTA_PAGINAS + 'privacidad.html#chatbot">Privacidad</a></p>' +
+      '<p class="chat__legal">' + UI.legal + ' <a href="' + RUTA_PAGINAS + 'privacidad.html#chatbot">' + UI.privacidad + '</a></p>' +
     '</section>';
   document.body.appendChild(raiz);
 
@@ -233,7 +294,7 @@
   function mostrarEscribiendo() {
     var el = document.createElement('div');
     el.className = 'chat__mensaje chat__mensaje--bot chat__escribiendo';
-    el.setAttribute('aria-label', 'Biz está escribiendo');
+    el.setAttribute('aria-label', UI.bizEscribe);
     el.innerHTML = '<span></span><span></span><span></span>';
     zonaMensajes.appendChild(el);
     zonaMensajes.scrollTop = zonaMensajes.scrollHeight;
@@ -254,7 +315,7 @@
   function bienvenida() {
     zonaMensajes.innerHTML = '';
     historial = [];
-    anadirMensaje('¡Hola! Soy Biz, el asistente virtual de NexoDatos 🌼 Pregúntame por nuestros servicios, precios, cómo trabajamos o cómo enviarnos tu currículum.', 'bot');
+    anadirMensaje(UI.bienvenida, 'bot');
     pintarSugerencias();
     zonaSugerencias.hidden = false;
   }
@@ -269,7 +330,7 @@
     anadirMensaje(texto, 'usuario');
     historial.push({ role: 'user', content: texto });
     entrada.value = '';
-    estado.textContent = 'Escribiendo…';
+    estado.textContent = UI.escribiendo;
     raiz.classList.add('chat--pensando');   // los pétalos del avatar giran
 
     var escribiendo = mostrarEscribiendo();
@@ -282,7 +343,7 @@
         historial.push({ role: 'assistant', content: respuesta });
         ocupado = false;
         botonEnviar.disabled = false;
-        estado.textContent = 'En línea';
+        estado.textContent = UI.enLinea;
         raiz.classList.remove('chat--pensando');
         entrada.focus();
       });
@@ -292,7 +353,7 @@
     panel.hidden = false;
     raiz.classList.add('chat--abierto');
     lanzador.setAttribute('aria-expanded', 'true');
-    lanzador.setAttribute('aria-label', 'Cerrar el asistente virtual');
+    lanzador.setAttribute('aria-label', UI.cerrar);
     if (!zonaMensajes.children.length) bienvenida();
     setTimeout(function () { entrada.focus(); }, 50);
   }
@@ -301,7 +362,7 @@
     panel.hidden = true;
     raiz.classList.remove('chat--abierto');
     lanzador.setAttribute('aria-expanded', 'false');
-    lanzador.setAttribute('aria-label', 'Abrir el asistente virtual');
+    lanzador.setAttribute('aria-label', UI.abrir);
   }
 
   lanzador.addEventListener('click', function () {

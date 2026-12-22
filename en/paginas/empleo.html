@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Modo oscuro: se aplica antes de pintar la pagina para evitar un parpadeo blanco -->
+  <script>(function(){try{var t=localStorage.getItem('nexodatos-tema');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';}document.documentElement.dataset.tema=t;}catch(e){}})();</script>  <link rel="alternate" hreflang="es" href="https://pablolca.github.io/nexodatos/paginas/empleo.html">
+  <link rel="alternate" hreflang="en" href="https://pablolca.github.io/nexodatos/en/paginas/empleo.html">
+  <title>Work with us | NexoDatos</title>
+  <meta name="description" content="Send your CV to NexoDatos and join our team in Málaga.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos: general (todas las paginas) + chatbot + los propios de esta pagina -->
+  <link rel="stylesheet" href="../../css/general.css">
+  <link rel="stylesheet" href="../../css/chatbot.css">
+  <link rel="stylesheet" href="../../css/empleo.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+  <!-- Logotipo: icono para moviles (al guardar la web en la pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="../../imagenes/logotipo.jpg">
+  <!-- Vista previa al compartir la web en WhatsApp, LinkedIn, redes sociales... -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablolca.github.io/nexodatos/en/paginas/empleo.html">
+  <meta property="og:site_name" content="NexoDatos">
+  <meta property="og:title" content="Work with us | NexoDatos">
+  <meta property="og:image" content="https://pablolca.github.io/nexodatos/imagenes/logotipo-completo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Aviso: proyecto académico (empresa ficticia) -->
+  <div class="aviso-academico" role="note">
+    <strong>Academic project</strong> for 2nd year DAM (Multiplatform App Development) · NexoDatos is a fictitious company: the forms don’t send any data and we don’t offer real services.
+  </div>
+
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__inner">
+      <a href="../index.html" class="logo">
+        <!-- Logotipo "Biznaga de datos" -->
+        <span class="logo__icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <g class="logo__petalos" fill="#ffffff">
+              <circle cx="32" cy="12" r="6"/>
+              <circle cx="46.1" cy="17.9" r="6"/>
+              <circle cx="52" cy="32" r="6"/>
+              <circle cx="46.1" cy="46.1" r="6"/>
+              <circle cx="32" cy="52" r="6"/>
+              <circle cx="17.9" cy="46.1" r="6"/>
+              <circle cx="12" cy="32" r="6"/>
+              <circle cx="17.9" cy="17.9" r="6"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#facc15"/>
+            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+          </svg>
+        </span>
+        NexoDatos
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-boton" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <a href="../index.html#servicios">Services</a>
+        <a href="../index.html#proceso">How we work</a>
+        <a href="../index.html#equipo">Team</a>
+        <a href="../index.html#ubicacion">Location</a>
+        <a href="empleo.html" class="activo" aria-current="page">Jobs</a>
+        <a href="../index.html#contacto" class="boton boton--pequeno">Contact</a>
+      </nav>
+      <!-- Idioma y modo oscuro -->
+      <div class="cabecera__acciones">
+        <a class="cabecera__boton" href="../../paginas/empleo.html" hreflang="es" lang="es" aria-label="Versi&oacute;n en espa&ntilde;ol" title="Versi&oacute;n en espa&ntilde;ol">ES</a>
+        <button type="button" class="cabecera__boton" data-cambiar-tema aria-label="Switch to dark mode">
+          <svg class="tema__luna" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tema__sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ CABECERA DE PAGINA ============ -->
+    <section class="pagina-hero">
+      <div class="contenedor">
+        <nav class="migas" aria-label="You are here"><a href="../index.html">Home</a><span aria-hidden="true">/</span>Work with us</nav>
+        <h1>Want to grow with <span>NexoDatos</span>?</h1>
+        <p>We are a young company from Málaga and we are building our team. If you are passionate about data, send us your CV and we will consider you for our recruitment processes.</p>
+      </div>
+    </section>
+    <!-- ============ TRABAJA CON NOSOTROS ============ -->
+    <section id="empleo" class="seccion seccion--alterna seccion--pegada">
+      <div class="contenedor">
+
+        <!-- Qué ofrecemos -->
+        <ul class="beneficios">
+          <li class="beneficio">
+            <span class="beneficio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+            </span>
+            <h3>Real projects</h3>
+            <p>From day one you will work with SMEs in Málaga.</p>
+          </li>
+          <li class="beneficio">
+            <span class="beneficio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>Flexible hours</h3>
+            <p>On-site, hybrid or remote working depending on the role.</p>
+          </li>
+          <li class="beneficio">
+            <span class="beneficio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg>
+            </span>
+            <h3>Ongoing training</h3>
+            <p>Courses and certifications in databases and cloud.</p>
+          </li>
+          <li class="beneficio">
+            <span class="beneficio__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/></svg>
+            </span>
+            <h3>Close-knit team</h3>
+            <p>Direct contact with the founders and a great atmosphere.</p>
+          </li>
+        </ul>
+
+        <!-- Formulario de candidatura (hipotético: no envía datos, ver js/main.js) -->
+        <form class="candidatura" id="form-empleo" novalidate>
+          <fieldset class="candidatura__bloque">
+            <legend>1. Which department would you like to apply to?</legend>
+            <div class="departamentos">
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Database development" required>
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado departamento__estado--abierto">Open</span>
+                  <strong>Database development</strong>
+                  <small>Data modelling, SQL and NoSQL, query optimisation.</small>
+                </span>
+              </label>
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Data migration">
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado departamento__estado--abierto">Open</span>
+                  <strong>Data migration</strong>
+                  <small>Moving Excel files and legacy systems to modern databases.</small>
+                </span>
+              </label>
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Support and maintenance">
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado">Talent pool</span>
+                  <strong>Support and maintenance</strong>
+                  <small>Backups, monitoring and technical support.</small>
+                </span>
+              </label>
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Sales and customer service">
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado">Talent pool</span>
+                  <strong>Sales and customer service</strong>
+                  <small>Winning SME clients, quotes and client follow-up.</small>
+                </span>
+              </label>
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Marketing and communications">
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado">Talent pool</span>
+                  <strong>Marketing and communications</strong>
+                  <small>Social media, website, leaflets and advertising campaigns.</small>
+                </span>
+              </label>
+              <label class="departamento">
+                <input type="radio" name="departamento" value="Internships (vocational training / university)">
+                <span class="departamento__tarjeta">
+                  <span class="departamento__estado departamento__estado--abierto">Open</span>
+                  <strong>Internships (vocational training / university)</strong>
+                  <small>Students of DAM, DAW, ASIR or Computer Engineering.</small>
+                </span>
+              </label>
+            </div>
+            <span class="campo__aviso candidatura__aviso-dep" hidden>Choose a department</span>
+          </fieldset>
+
+          <fieldset class="candidatura__bloque">
+            <legend>2. Your details</legend>
+            <div class="candidatura__grid">
+              <div class="campo">
+                <label for="cv-nombre">Full name *</label>
+                <input type="text" id="cv-nombre" name="nombre" autocomplete="name" required>
+              </div>
+              <div class="campo">
+                <label for="cv-email">Email *</label>
+                <input type="email" id="cv-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="campo">
+                <label for="cv-telefono">Phone</label>
+                <input type="tel" id="cv-telefono" name="telefono" autocomplete="tel" placeholder="600 000 000">
+              </div>
+              <div class="campo">
+                <label for="cv-perfil">LinkedIn, GitHub o portfolio</label>
+                <input type="url" id="cv-perfil" name="perfil" placeholder="https://">
+              </div>
+              <div class="campo">
+                <label for="cv-experiencia">Experience</label>
+                <select id="cv-experiencia" name="experiencia">
+                  <option>No experience / student</option>
+                  <option>Less than 1 year</option>
+                  <option>1 – 3 years</option>
+                  <option>More than 3 years</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="cv-disponibilidad">Availability</label>
+                <select id="cv-disponibilidad" name="disponibilidad">
+                  <option>Immediate</option>
+                  <option>In 15 days</option>
+                  <option>In 1 month</option>
+                  <option>Later on</option>
+                </select>
+              </div>
+              <div class="campo campo--completo">
+                <span class="campo__titulo">Preferred working arrangement</span>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="modalidad" value="On-site" checked><span>On-site</span></label>
+                  <label class="chip"><input type="radio" name="modalidad" value="Hybrid"><span>Hybrid</span></label>
+                  <label class="chip"><input type="radio" name="modalidad" value="Remote"><span>Remote</span></label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="candidatura__bloque">
+            <legend>3. CV and cover letter</legend>
+            <div class="campo">
+              <label class="subida" for="cv-archivo">
+                <input type="file" id="cv-archivo" name="cv" accept=".pdf,.doc,.docx" required>
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <span class="subida__texto"><strong>Drag your CV here</strong> or click to choose it</span>
+                <span class="subida__ayuda">PDF, DOC or DOCX · max. 5 MB</span>
+              </label>
+            </div>
+            <div class="campo">
+              <label for="cv-carta">Why do you want to work with us?</label>
+              <textarea id="cv-carta" name="carta" rows="4" maxlength="800" placeholder="Tell us briefly what motivates you and what you can bring to the team."></textarea>
+              <span class="contador-caracteres"><span id="cv-carta-cuenta">0</span> / 800</span>
+            </div>
+            <label class="consentimiento">
+              <input type="checkbox" name="privacidad" required>
+              <span>I agree that NexoDatos may store my details and CV for 12 months for recruitment purposes, in accordance with the <a href="privacidad.html#candidatos" target="_blank">privacy policy</a>. *</span>
+            </label>
+          </fieldset>
+
+          <div class="candidatura__enviar">
+            <button type="submit" class="boton">Submit application</button>
+            <p class="candidatura__estado" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__inner">
+      <p class="pie__eslogan">We make your data bloom</p>
+      <p><strong>NexoDatos</strong> · Data migration and databases for SMEs · Málaga</p>
+      <p>Founded by
+        <a href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">Pablo León Cabezas</a>
+        (<a href="https://github.com/pablolca" target="_blank" rel="noopener">GitHub</a>)
+        and
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">Andrés Rosado Peinado</a>
+        (<a href="https://github.com/arosadodev" target="_blank" rel="noopener">GitHub</a>)
+      </p>
+      <nav class="pie__enlaces" aria-label="Legal links">
+        <a href="test.html">Test for your business</a>
+        <a href="empleo.html">Work with us</a>
+        <a href="privacidad.html">Privacy policy</a>
+        <a href="aviso-legal.html">Legal notice</a>
+        <button type="button" class="pie__preferencias" data-abrir-cookies>Cookie settings</button>
+      </nav>
+      <p class="pie__copy">© <span id="anio">2026</span> NexoDatos. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/cookies.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/chatbot.js" defer></script>
+
+</body>
+</html>

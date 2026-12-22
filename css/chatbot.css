@@ -265,7 +265,7 @@
   border: 1px solid var(--borde);
   border-radius: 999px;
   background: var(--fondo);
-  color: var(--grafito-900);
+  color: var(--titulo);
   font: 500 0.8rem var(--fuente);
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;

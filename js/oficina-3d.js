@@ -21,8 +21,23 @@
   var estado = document.getElementById('visor3d-estado');
   if (!contenedor) return;
 
+  // Textos del visor en español e inglés (versión /en/)
+  var L = document.documentElement.lang === 'en' ? {
+    error: 'The 3D viewer could not be loaded. Check your internet connection and reload the page.',
+    zonas: ['Work area', 'Meeting room', 'Lounge', 'Kitchenette', 'Toilets', 'Entrance', 'Calle Comedias'],
+    modelo: '3D model of the office. Use the mouse or the arrow keys to move around.',
+    ampliada: 'Enlarged 3D office', cerrar: 'Close the enlarged view', cerrarCorto: 'Close (Esc)',
+    volver: 'Back to normal size', ampliar: 'Enlarge the 3D model', reducirCorto: 'Reduce', ampliarCorto: 'Enlarge'
+  } : {
+    error: 'No se ha podido cargar el visor 3D. Comprueba tu conexión a internet y recarga la página.',
+    zonas: ['Zona de trabajo', 'Sala de reuniones', 'Descanso', 'Office', 'Aseos', 'Entrada', 'Calle Comedias'],
+    modelo: 'Modelo 3D de la oficina. Usa el ratón o las flechas para moverte.',
+    ampliada: 'Oficina en 3D ampliada', cerrar: 'Cerrar la vista ampliada', cerrarCorto: 'Cerrar (Esc)',
+    volver: 'Volver al tamaño normal', ampliar: 'Ampliar el modelo 3D', reducirCorto: 'Reducir', ampliarCorto: 'Ampliar'
+  };
+
   if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
-    estado.textContent = 'No se ha podido cargar el visor 3D. Comprueba tu conexión a internet y recarga la página.';
+    estado.textContent = L.error;
     return;
   }
 
@@ -424,13 +439,13 @@
     escena.add(obj);
     etiquetas.push(obj);
   }
-  etiqueta('Zona de trabajo', 330, 420, 'etiqueta3d--trabajo');
-  etiqueta('Sala de reuniones', 795, 200, 'etiqueta3d--reuniones');
-  etiqueta('Descanso', 720, 440, 'etiqueta3d--descanso');
-  etiqueta('Office', 868, 380, 'etiqueta3d--office');
-  etiqueta('Aseos', 888, 515, 'etiqueta3d--office');
-  etiqueta('Entrada', 990, 361, 'etiqueta3d--entrada');
-  etiqueta('Calle Comedias', 330, -120, 'etiqueta3d--calle');
+  etiqueta(L.zonas[0], 330, 420, 'etiqueta3d--trabajo');
+  etiqueta(L.zonas[1], 795, 200, 'etiqueta3d--reuniones');
+  etiqueta(L.zonas[2], 720, 440, 'etiqueta3d--descanso');
+  etiqueta(L.zonas[3], 868, 380, 'etiqueta3d--office');
+  etiqueta(L.zonas[4], 888, 515, 'etiqueta3d--office');
+  etiqueta(L.zonas[5], 990, 361, 'etiqueta3d--entrada');
+  etiqueta(L.zonas[6], 330, -120, 'etiqueta3d--calle');
 
   /* =========================================================
      6. Vistas, opciones y animación
@@ -497,13 +512,13 @@
 
   // El lienzo puede recibir el foco: con él activo, las flechas del teclado mueven la vista
   contenedor.tabIndex = 0;
-  contenedor.setAttribute('aria-label', 'Modelo 3D de la oficina. Usa el ratón o las flechas para moverte.');
+  contenedor.setAttribute('aria-label', L.modelo);
   if (controles.listenToKeyEvents) controles.listenToKeyEvents(contenedor);
 
   if (visor && botonAmpliar && typeof HTMLDialogElement === 'function') {
     var modal = document.createElement('dialog');
     modal.className = 'visor3d-modal';
-    modal.setAttribute('aria-label', 'Oficina en 3D ampliada');
+    modal.setAttribute('aria-label', L.ampliada);
     modal.innerHTML = '<div class="visor3d-modal__cuerpo"></div>';
     document.body.appendChild(modal);
 
@@ -511,8 +526,8 @@
     var botonCerrar = document.createElement('button');
     botonCerrar.type = 'button';
     botonCerrar.className = 'visor3d-modal__cerrar';
-    botonCerrar.setAttribute('aria-label', 'Cerrar la vista ampliada');
-    botonCerrar.title = 'Cerrar (Esc)';
+    botonCerrar.setAttribute('aria-label', L.cerrar);
+    botonCerrar.title = L.cerrarCorto;
     botonCerrar.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     botonCerrar.addEventListener('click', function () { cerrarAmpliado(); });
     var barra = visor.querySelector('.visor3d__barra');
@@ -524,8 +539,8 @@
     var ICONO_REDUCIR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
     function iconoBoton(ampliado) {
       botonAmpliar.innerHTML = ampliado ? ICONO_REDUCIR : ICONO_AMPLIAR;
-      botonAmpliar.setAttribute('aria-label', ampliado ? 'Volver al tamaño normal' : 'Ampliar el modelo 3D');
-      botonAmpliar.title = ampliado ? 'Reducir' : 'Ampliar';
+      botonAmpliar.setAttribute('aria-label', ampliado ? L.volver : L.ampliar);
+      botonAmpliar.title = ampliado ? L.reducirCorto : L.ampliarCorto;
     }
 
     function abrirAmpliado() {

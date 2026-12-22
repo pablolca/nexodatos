@@ -1,0 +1,107 @@
+/* =========================================================
+   NexoDatos — PÁGINA 404 (404.html)
+
+   Página de error bilingüe que muestra GitHub Pages cuando una
+   dirección no existe. La biznaga del logo "pierde" un pétalo.
+   ========================================================= */
+
+.error404 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.18), transparent 45%),
+    linear-gradient(160deg, var(--grafito-900), var(--grafito-800));
+  color: #d4d4d8;
+}
+
+.error404__principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: min(820px, 100% - 32px);
+  margin: 0 auto;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.error404__logo { margin-bottom: 0.5rem; }
+
+/* ---------- 4 (flor) 4 ---------- */
+.error404__dibujo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.error404__cifra {
+  font: 700 clamp(6rem, 20vw, 10rem) / 1 var(--fuente-titulos);
+  color: #fff;
+}
+
+.error404__flor {
+  width: clamp(6rem, 18vw, 9.5rem);
+  height: auto;
+  overflow: visible;
+  animation: error404-balanceo 5s ease-in-out infinite;
+}
+
+/* El pétalo que se cae y vuelve a empezar */
+.error404__petalo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: error404-caida 3.2s ease-in 0.8s infinite;
+}
+
+@keyframes error404-caida {
+  0%, 15%  { transform: translate(0, 0) rotate(0); opacity: 1; }
+  80%      { transform: translate(14px, 70px) rotate(160deg); opacity: 0; }
+  100%     { transform: translate(14px, 70px) rotate(160deg); opacity: 0; }
+}
+
+@keyframes error404-balanceo {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+/* ---------- Textos ---------- */
+.error404 h1 {
+  color: #fff;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+}
+
+.error404 h1 span { color: var(--acento); }
+.error404 h2 { color: #fff; font-size: 1.2rem; margin-bottom: 0.3rem; }
+.error404 p { max-width: 560px; margin: 0 auto 1.5rem; }
+
+.error404__botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.error404__ingles {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.error404__ingles p { margin-bottom: 1rem; font-size: 0.95rem; }
+
+.error404__pie {
+  padding: 1.5rem 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.error404__pie p { margin: 0; }
+.error404__pie strong { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .error404__flor, .error404__petalo { animation: none; }
+}

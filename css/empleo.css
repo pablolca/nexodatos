@@ -56,7 +56,7 @@
 .candidatura__bloque legend {
   margin-bottom: 1rem;
   font: 700 1.2rem var(--fuente-titulos);
-  color: var(--grafito-900);
+  color: var(--titulo);
 }
 
 .candidatura__grid {
@@ -69,7 +69,7 @@
 .candidatura .campo__titulo {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--grafito-900);
+  color: var(--titulo);
 }
 
 .candidatura .campo input,
@@ -158,7 +158,7 @@
 
 .departamento__tarjeta strong {
   font-family: var(--fuente-titulos);
-  color: var(--grafito-900);
+  color: var(--titulo);
 }
 
 .departamento__tarjeta small {
@@ -257,7 +257,7 @@
 .subida--lista {
   border-style: solid;
   border-color: #16a34a;
-  background: #f0fdf4;
+  background: var(--exito-fondo);
 }
 
 .subida--lista svg { color: #16a34a; }
@@ -298,7 +298,7 @@
 }
 
 .candidatura__estado { margin: 0; font-size: 0.95rem; }
-.candidatura__estado--ok { color: #166534; font-weight: 500; }
+.candidatura__estado--ok { color: var(--exito); font-weight: 500; }
 .candidatura__estado--error { color: #dc2626; }
 
 .candidatura button[disabled] { opacity: 0.7; cursor: wait; }

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Modo oscuro: se aplica antes de pintar la pagina para evitar un parpadeo blanco -->
+  <script>(function(){try{var t=localStorage.getItem('nexodatos-tema');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';}document.documentElement.dataset.tema=t;}catch(e){}})();</script>  <link rel="alternate" hreflang="es" href="https://pablolca.github.io/nexodatos/paginas/privacidad.html">
+  <link rel="alternate" hreflang="en" href="https://pablolca.github.io/nexodatos/en/paginas/privacidad.html">
+  <title>Privacy policy | NexoDatos</title>
+  <meta name="description" content="NexoDatos privacy and data protection policy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Estilos: general (todas las paginas) + chatbot + los propios de esta pagina -->
+  <link rel="stylesheet" href="../../css/general.css">
+  <link rel="stylesheet" href="../../css/chatbot.css">
+  <link rel="stylesheet" href="../../css/legal.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='12' r='6'/%3E%3Ccircle cx='46.1' cy='17.9' r='6'/%3E%3Ccircle cx='52' cy='32' r='6'/%3E%3Ccircle cx='46.1' cy='46.1' r='6'/%3E%3Ccircle cx='32' cy='52' r='6'/%3E%3Ccircle cx='17.9' cy='46.1' r='6'/%3E%3Ccircle cx='12' cy='32' r='6'/%3E%3Ccircle cx='17.9' cy='17.9' r='6'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%23facc15'/%3E%3Crect x='28' y='28' width='8' height='8' rx='1.5' fill='%2318181b'/%3E%3C/svg%3E">
+  <!-- Logotipo: icono para moviles (al guardar la web en la pantalla de inicio) -->
+  <link rel="apple-touch-icon" href="../../imagenes/logotipo.jpg">
+  <!-- Vista previa al compartir la web en WhatsApp, LinkedIn, redes sociales... -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablolca.github.io/nexodatos/en/paginas/privacidad.html">
+  <meta property="og:site_name" content="NexoDatos">
+  <meta property="og:title" content="Privacy policy | NexoDatos">
+  <meta property="og:image" content="https://pablolca.github.io/nexodatos/imagenes/logotipo-completo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <!-- Aviso: proyecto académico (empresa ficticia) -->
+  <div class="aviso-academico" role="note">
+    <strong>Academic project</strong> for 2nd year DAM (Multiplatform App Development) · NexoDatos is a fictitious company: the forms don’t send any data and we don’t offer real services.
+  </div>
+
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__inner">
+      <a href="../index.html" class="logo">
+        <!-- Logotipo "Biznaga de datos" -->
+        <span class="logo__icono" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <g class="logo__petalos" fill="#ffffff">
+              <circle cx="32" cy="12" r="6"/>
+              <circle cx="46.1" cy="17.9" r="6"/>
+              <circle cx="52" cy="32" r="6"/>
+              <circle cx="46.1" cy="46.1" r="6"/>
+              <circle cx="32" cy="52" r="6"/>
+              <circle cx="17.9" cy="46.1" r="6"/>
+              <circle cx="12" cy="32" r="6"/>
+              <circle cx="17.9" cy="17.9" r="6"/>
+            </g>
+            <circle cx="32" cy="32" r="9" fill="#facc15"/>
+            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#18181b"/>
+          </svg>
+        </span>
+        NexoDatos
+      </a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="menu-boton" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav">
+        <a href="../index.html#servicios">Services</a>
+        <a href="../index.html#proceso">How we work</a>
+        <a href="../index.html#equipo">Team</a>
+        <a href="../index.html#ubicacion">Location</a>
+        <a href="empleo.html">Jobs</a>
+        <a href="../index.html#contacto" class="boton boton--pequeno">Contact</a>
+      </nav>
+      <!-- Idioma y modo oscuro -->
+      <div class="cabecera__acciones">
+        <a class="cabecera__boton" href="../../paginas/privacidad.html" hreflang="es" lang="es" aria-label="Versi&oacute;n en espa&ntilde;ol" title="Versi&oacute;n en espa&ntilde;ol">ES</a>
+        <button type="button" class="cabecera__boton" data-cambiar-tema aria-label="Switch to dark mode">
+          <svg class="tema__luna" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="tema__sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ CABECERA DE PAGINA ============ -->
+    <section class="pagina-hero">
+      <div class="contenedor">
+        <nav class="migas" aria-label="You are here"><a href="../index.html">Home</a><span aria-hidden="true">/</span>Privacy policy</nav>
+        <h1>Privacy <span>policy</span></h1>
+        <p>How we process and protect the personal data of our clients, job applicants and website visitors.</p>
+      </div>
+    </section>
+    <!-- ============ CONTENIDO LEGAL ============
+         Texto orientativo para el proyecto. Antes de publicar la web de verdad
+         conviene que lo revise un profesional y completar la dirección y el NIF. -->
+    <section class="seccion seccion--alterna seccion--pegada">
+      <div class="contenedor legal">
+
+        <aside class="legal__indice">
+          <p class="legal__indice-titulo">Contents</p>
+          <ol>
+            <li><a href="#responsable">Data controller</a></li>
+            <li><a href="#datos">Data we collect</a></li>
+            <li><a href="#finalidad">Purpose and legal basis</a></li>
+            <li><a href="#candidatos">Job applicants</a></li>
+            <li><a href="#chatbot">Virtual assistant</a></li>
+            <li><a href="#conservacion">Retention</a></li>
+            <li><a href="#destinatarios">Recipients</a></li>
+            <li><a href="#derechos">Your rights</a></li>
+            <li><a href="#seguridad">Security</a></li>
+            <li><a href="#politica-cookies">Cookies and external services</a></li>
+            <li><a href="#cambios">Changes</a></li>
+          </ol>
+        </aside>
+
+        <article class="legal__texto">
+          <p class="legal__fecha">Last updated: November 2026</p>
+
+          <section id="responsable">
+            <h2>1. Data controller</h2>
+            <ul class="legal__ficha">
+              <li><strong>Company:</strong> NexoDatos</li>
+              <li><strong>Founding partners:</strong> Pablo León Cabezas and Andrés Rosado Peinado</li>
+              <li><strong>Address:</strong> Calle Comedias (mezzanine floor), 29008 Málaga (Spain)</li>
+              <li><strong>NIF (tax ID):</strong> pending assignment</li>
+              <li><strong>Contact email:</strong> <a href="mailto:privacidad@nexodatos.es">privacidad@nexodatos.es</a></li>
+            </ul>
+            <p>We process your data in accordance with Regulation (EU) 2016/679 (General Data Protection Regulation, GDPR) and Spanish Organic Law 3/2018 on Personal Data Protection and Guarantee of Digital Rights (LOPDGDD).</p>
+          </section>
+
+          <section id="datos">
+            <h2>2. What data we collect</h2>
+            <p>We only ask for the data we need to deal with your request:</p>
+            <ul>
+              <li><strong>Contact form:</strong> name, company, email, the service you are interested in and your message.</li>
+              <li><strong>Job application form:</strong> name, email, phone number, link to your professional profile, experience, availability, working arrangement, CV and cover letter.</li>
+              <li><strong>Virtual assistant:</strong> the questions you type in the chat.</li>
+              <li><strong>Clients:</strong> billing details and the contact details of the person in charge of the project.</li>
+            </ul>
+            <p>We do not collect special categories of data (health, beliefs, etc.) or data from children under 16.</p>
+          </section>
+
+          <section id="finalidad">
+            <h2>3. What we use it for and legal basis</h2>
+            <div class="tabla-legal">
+              <table>
+                <thead>
+                  <tr><th>Purpose</th><th>Legal basis</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Answering your enquiries and sending you quotes</td><td>Consent and taking steps prior to entering into a contract</td></tr>
+                  <tr><td>Providing and invoicing the contracted services</td><td>Performance of a contract and legal obligation</td></tr>
+                  <tr><td>Managing recruitment processes</td><td>Consent of the applicant</td></tr>
+                  <tr><td>Improving the website and the virtual assistant</td><td>Legitimate interest</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>We do not make automated decisions or create profiles using your data.</p>
+          </section>
+
+          <section id="candidatos">
+            <h2>4. Job applicants</h2>
+            <p>If you send us your CV through the <a href="empleo.html">Work with us</a> page, we will use it solely to assess your application for the department you choose and for similar future vacancies.</p>
+            <ul>
+              <li>We will keep your CV for <strong>12 months</strong>. After that period we will delete it, unless you authorise us to keep it for longer.</li>
+              <li>Only the founding partners and, where applicable, the people in charge of the recruitment process will have access to it.</li>
+              <li>You can withdraw your application at any time by writing to <a href="mailto:privacidad@nexodatos.es">privacidad@nexodatos.es</a>.</li>
+            </ul>
+          </section>
+
+          <section id="chatbot">
+            <h2>5. Virtual assistant</h2>
+            <p>The website includes a virtual assistant that answers general questions about our services. To generate its answers, the text you type is sent to an external artificial intelligence service (Pollinations.ai), which may be located outside the European Economic Area.</p>
+            <p class="legal__aviso"><strong>Important:</strong> do not type personal data, passwords or confidential information about your company in the chat. For specific enquiries, please use the contact form.</p>
+            <p>Conversations are not stored on our systems: they are deleted when you close or reload the page.</p>
+          </section>
+
+          <section id="conservacion">
+            <h2>6. How long we keep it</h2>
+            <ul>
+              <li><strong>Enquiries and quotes:</strong> 1 year from the last communication.</li>
+              <li><strong>Clients:</strong> for as long as the business relationship lasts and, afterwards, for the periods required by law (6 years for accounting and tax records).</li>
+              <li><strong>Job applicants:</strong> 12 months.</li>
+            </ul>
+          </section>
+
+          <section id="destinatarios">
+            <h2>7. Who we share it with</h2>
+            <p>We do not sell or transfer your data to third parties. Only the following may access it:</p>
+            <ul>
+              <li>Providers that supply services to us (web hosting, email, accounting and administrative advisers), always under a data processing agreement.</li>
+              <li>Public authorities, where required by law.</li>
+            </ul>
+          </section>
+
+          <section id="derechos">
+            <h2>8. Your rights</h2>
+            <p>You may exercise the following rights at any time:</p>
+            <div class="derechos">
+              <div><strong>Access</strong><span>Find out what data we hold about you.</span></div>
+              <div><strong>Rectification</strong><span>Correct inaccurate data.</span></div>
+              <div><strong>Erasure</strong><span>Ask us to delete your data.</span></div>
+              <div><strong>Objection</strong><span>Object to a specific processing activity.</span></div>
+              <div><strong>Restriction</strong><span>Ask us to stop using it temporarily.</span></div>
+              <div><strong>Portability</strong><span>Receive your data in a standard format.</span></div>
+            </div>
+            <p>To exercise them, write to <a href="mailto:privacidad@nexodatos.es">privacidad@nexodatos.es</a> stating which right you wish to exercise. We will reply within one month at the latest.</p>
+            <p>If you believe we have not handled your data properly, you can lodge a complaint with the <a href="https://www.aepd.es" target="_blank" rel="noopener">Spanish Data Protection Agency (AEPD)</a>.</p>
+          </section>
+
+          <section id="seguridad">
+            <h2>9. Security</h2>
+            <p>As a company specialising in databases, we apply the same measures to your data as to our clients’ data: encrypted communications, backups, access control and strong passwords.</p>
+          </section>
+
+          <section id="politica-cookies">
+            <h2>10. Cookies and external services</h2>
+            <p>When you visit the website, we show you a notice so that you can decide which cookies you allow. <strong>Until you accept, no content that sets non-necessary cookies is loaded</strong>: for example, the Google Maps map appears blocked. You can change your choice at any time using the <button type="button" class="enlace-boton" data-abrir-cookies>Cookie settings</button> link, which is also in the footer of every page.</p>
+            <p>To remember your choice, we store a small technical record in your browser for 12 months. It is essential in order to respect your decision and is not used for anything else. After that period, or if we add new services, we will ask you again. Likewise, if you use the dark mode button, your browser remembers the theme you chose; that information never leaves your device.</p>
+            <p>NexoDatos does not set its own advertising or tracking cookies. The third-party services used by the website, which may collect technical data about your connection (such as your IP address or browser) or set their own cookies, are the following:</p>
+            <div class="tabla-legal">
+              <table>
+                <thead>
+                  <tr><th>Service</th><th>Where it is used</th><th>What it may collect</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Google Maps (Google)</td><td>Map in the "Location" section of the home page. It only loads if you accept "Maps and external content"</td><td>IP address, browser data and Google’s own cookies</td></tr>
+                  <tr><td>Google Fonts (Google)</td><td>Fonts on every page</td><td>IP address and technical connection data</td></tr>
+                  <tr><td>jsDelivr</td><td>Library for the model on the "3D office" page</td><td>IP address and technical connection data</td></tr>
+                  <tr><td>Pollinations.ai</td><td>Virtual assistant, only if you type in the chat</td><td>The text of your questions (see the <a href="#chatbot">Virtual assistant</a> section)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>These services process data in accordance with their own policies, for example <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google’s privacy policy</a>. If you do not want Google to set cookies, you can block third-party cookies in your browser settings; the website will continue to work, although the map may not be displayed.</p>
+            <p>All communications on the website are encrypted using HTTPS.</p>
+          </section>
+
+          <section id="cambios">
+            <h2>11. Changes to this policy</h2>
+            <p>We may update this policy to adapt it to legal changes or changes to our services. We will always show the date of the last update at the top of the page.</p>
+          </section>
+
+          <a href="../index.html" class="boton legal__volver">← Back to home</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie">
+    <div class="contenedor pie__inner">
+      <p class="pie__eslogan">We make your data bloom</p>
+      <p><strong>NexoDatos</strong> · Data migration and databases for SMEs · Málaga</p>
+      <p>Founded by
+        <a href="https://www.linkedin.com/in/pablo-le%C3%B3n-cabezas-41924844a/" target="_blank" rel="noopener">Pablo León Cabezas</a>
+        (<a href="https://github.com/pablolca" target="_blank" rel="noopener">GitHub</a>)
+        and
+        <a href="https://www.linkedin.com/in/andr%C3%A9s-rosado-peinado-012266445/" target="_blank" rel="noopener">Andrés Rosado Peinado</a>
+        (<a href="https://github.com/arosadodev" target="_blank" rel="noopener">GitHub</a>)
+      </p>
+      <nav class="pie__enlaces" aria-label="Legal links">
+        <a href="test.html">Test for your business</a>
+        <a href="empleo.html">Work with us</a>
+        <a href="privacidad.html">Privacy policy</a>
+        <a href="aviso-legal.html">Legal notice</a>
+        <button type="button" class="pie__preferencias" data-abrir-cookies>Cookie settings</button>
+      </nav>
+      <p class="pie__copy">© <span id="anio">2026</span> NexoDatos. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/cookies.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/chatbot.js" defer></script>
+
+</body>
+</html>

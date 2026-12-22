@@ -134,7 +134,7 @@
 .cifra strong {
   display: block;
   font: 700 1.7rem var(--fuente-titulos);
-  color: var(--grafito-900);
+  color: var(--titulo);
 }
 
 .cifra span {
@@ -148,6 +148,26 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
 }
+
+/* Enlace al test bajo el título de servicios */
+.servicios__test {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--acento);
+  border-radius: 999px;
+  color: var(--titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.servicios__test svg { color: var(--acento-oscuro); }
+.servicios__test:hover { background: var(--acento); color: var(--sobre-acento); }
+.servicios__test:hover svg { color: var(--sobre-acento); }
 
 .servicio {
   position: relative;
@@ -192,7 +212,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--borde);
   font: 700 1.25rem var(--fuente-titulos);
-  color: var(--grafito-900) !important;
+  color: var(--titulo) !important;
 }
 
 .servicio__precio small {
@@ -433,7 +453,7 @@ button.miembro__foto:focus-visible {
   border: none;
   border-radius: 50%;
   background: var(--fondo-alterno);
-  color: var(--grafito-900);
+  color: var(--titulo);
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
@@ -489,7 +509,7 @@ button.miembro__foto:focus-visible {
 
 .direccion__titulo {
   font: 700 1.05rem var(--fuente-titulos);
-  color: var(--grafito-900);
+  color: var(--titulo);
 }
 
 .ubicacion__boton { margin-top: 1.5rem; }
@@ -522,7 +542,7 @@ button.miembro__foto:focus-visible {
 
 .hueco svg { color: var(--grafito-600); margin-bottom: 0.5rem; }
 .hueco p { margin: 0; font-size: 0.9rem; }
-.hueco strong { color: var(--grafito-900); font-size: 1rem; }
+.hueco strong { color: var(--titulo); font-size: 1rem; }
 
 .hueco--mapa { min-height: 340px; }
 .hueco--plano { min-height: 300px; }

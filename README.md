@@ -20,23 +20,30 @@ Proyecto de empresa de **Pablo León Cabezas** y **Andrés Rosado Peinado**.
 
 ```
 ├── index.html              Página principal (punto de entrada)
+├── 404.html                Página de error (GitHub Pages la muestra si una dirección no existe)
 │
 ├── paginas/                Resto de páginas de la web
 │   ├── empleo.html         Trabaja con nosotros (envío de CV)
+│   ├── test.html           Test "¿Qué necesita tu empresa?" (basado en nuestro Google Form)
 │   ├── privacidad.html     Política de privacidad
 │   ├── aviso-legal.html    Aviso legal
 │   └── oficina-3d.html     Recorrido 3D interactivo de la oficina (three.js, necesita internet)
 │
+├── en/                     Versión en inglés: la misma estructura (index.html + paginas/)
+│
 ├── css/
-│   ├── general.css         Común a TODAS las páginas: colores (:root), cabecera, menú, pie, botones…
+│   ├── general.css         Común a TODAS las páginas: colores (:root), modo oscuro, cabecera, menú, pie…
 │   ├── chatbot.css         Asistente virtual "Biz" (también en todas las páginas)
 │   ├── inicio.css          Solo index.html
 │   ├── empleo.css          Solo paginas/empleo.html
+│   ├── test.css            Solo paginas/test.html
 │   ├── legal.css           paginas/privacidad.html y paginas/aviso-legal.html
-│   └── oficina-3d.css      paginas/oficina-3d.html
+│   ├── oficina-3d.css      paginas/oficina-3d.html
+│   └── error404.css        404.html
 │
-├── js/
-│   ├── main.js             Animaciones, menú, ficha del equipo y formularios
+├── js/                     (todos detectan el idioma de la página y muestran sus textos en español o inglés)
+│   ├── main.js             Modo oscuro, animaciones, menú, ficha del equipo, visor de imágenes y formularios
+│   ├── test.js             Preguntas, puntuación y resultado del test
 │   ├── cookies.js          Banner y gestión de cookies (bloquea lo externo hasta dar permiso)
 │   ├── chatbot.js          Asistente virtual "Biz"
 │   └── oficina-3d.js       Modelo 3D de la oficina (mismas coordenadas que imagenes/plano-local.svg)
@@ -73,6 +80,10 @@ Si usas otro nombre de repositorio, cambia también `pablolca.github.io/nexodato
 | Quiero cambiar…                    | Dónde                                                                 |
 | ---------------------------------- | --------------------------------------------------------------------- |
 | Los colores                        | `css/general.css`, variables de `:root`                               |
+| Los colores del modo oscuro        | `css/general.css`, bloque `:root[data-tema="oscuro"]`                 |
+| Las preguntas o la puntuación del test | `js/test.js`, `PREGUNTAS` y `SERVICIOS` (en español e inglés)     |
+| Un texto en inglés                 | La misma página dentro de `en/` (los textos de los scripts están en cada `.js`) |
+| Una página nueva                   | Crearla en `paginas/` y su traducción en `en/paginas/`, con el botón de idioma apuntando a la otra |
 | La cabecera, el menú o el pie      | `css/general.css`                                                     |
 | El aspecto de una página concreta  | Su CSS propio: `inicio.css`, `empleo.css` o `legal.css`               |
 | El aspecto del chatbot             | `css/chatbot.css`                                                     |

@@ -7,12 +7,75 @@
    5. Validación del formulario de contacto
    6. Año automático en el pie
    7. Formulario "Trabaja con nosotros" (departamentos, subida de CV, validación)
+   0. (al principio) Modo oscuro e idioma
    ========================================================= */
 (function () {
   'use strict';
 
   var reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var soportaObserver = 'IntersectionObserver' in window;
+  var EN = document.documentElement.lang === 'en';   // textos del script en inglés en la versión /en/
+
+  // Textos que muestra este script, en español y en inglés
+  var M = EN ? {
+    nombre: 'Please enter your name', email: 'Please enter a valid email', enviando: 'Sending…',
+    graciasContacto: function (n) { return 'Thank you, ' + n + '! We will reply within 24 hours.'; },
+    enviarContacto: 'Send request',
+    formatoCv: 'Invalid format. Please upload a PDF, DOC or DOCX file.',
+    pesoCv: function (t, max) { return 'The file is ' + t + '. The maximum size is ' + max + ' MB.'; },
+    cambiarCv: ' · click to change it',
+    nombreCompleto: 'Please enter your full name', telefono: 'Invalid phone number',
+    perfil: 'Please paste the full link, starting with https://', faltaCv: 'Please attach your CV',
+    revisa: 'Please check the highlighted fields.',
+    graciasEmpleo: function (n, dep, mail) { return 'Thank you, ' + n + '! We have received your application for ' + dep + '. We will write to you at ' + mail + '.'; },
+    enviarEmpleo: 'Send application'
+  } : {
+    nombre: 'Escribe tu nombre', email: 'Escribe un email válido', enviando: 'Enviando…',
+    graciasContacto: function (n) { return '¡Gracias, ' + n + '! Te responderemos en menos de 24 horas.'; },
+    enviarContacto: 'Enviar solicitud',
+    formatoCv: 'Formato no válido. Sube un PDF, DOC o DOCX.',
+    pesoCv: function (t, max) { return 'El archivo pesa ' + t + '. El máximo es ' + max + ' MB.'; },
+    cambiarCv: ' · pulsa para cambiarlo',
+    nombreCompleto: 'Escribe tu nombre y apellidos', telefono: 'Teléfono no válido',
+    perfil: 'Pon el enlace completo, empezando por https://', faltaCv: 'Adjunta tu currículum',
+    revisa: 'Revisa los campos marcados.',
+    graciasEmpleo: function (n, dep, mail) { return '¡Gracias, ' + n + '! Hemos recibido tu candidatura para ' + dep + '. Te escribiremos a ' + mail + '.'; },
+    enviarEmpleo: 'Enviar candidatura'
+  };
+
+  /* ---------- 0. Modo oscuro ----------
+     El tema inicial lo pone un pequeño script en el <head> de cada página
+     (para que no haya un parpadeo blanco). Aquí solo se cambia con el botón
+     y se recuerda la elección del visitante en su navegador. */
+  document.querySelectorAll('[data-cambiar-tema]').forEach(function (boton) {
+    function actualizarEtiqueta() {
+      var oscuro = document.documentElement.dataset.tema === 'oscuro';
+      var texto = oscuro
+        ? (EN ? 'Switch to light mode' : 'Cambiar a modo claro')
+        : (EN ? 'Switch to dark mode' : 'Cambiar a modo oscuro');
+      boton.setAttribute('aria-label', texto);
+      boton.title = texto;
+      boton.setAttribute('aria-pressed', oscuro ? 'true' : 'false');
+    }
+    boton.addEventListener('click', function () {
+      var nuevo = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+      document.documentElement.dataset.tema = nuevo;
+      try { localStorage.setItem('nexodatos-tema', nuevo); } catch (e) { /* sin almacenamiento */ }
+      actualizarEtiqueta();
+    });
+    actualizarEtiqueta();
+  });
+
+  /* ---------- Servicio elegido desde el test ----------
+     paginas/test.html enlaza a index.html?servicio=...#contacto:
+     se marca ese servicio en el desplegable del formulario de contacto. */
+  var servicioPedido = new URLSearchParams(location.search).get('servicio');
+  var desplegable = document.getElementById('servicio');
+  if (servicioPedido && desplegable) {
+    [].forEach.call(desplegable.options, function (o) {
+      if (o.text === servicioPedido || o.value === servicioPedido) desplegable.value = o.value;
+    });
+  }
 
   /* ---------- 1. Cabecera ---------- */
   var cabecera = document.querySelector('.cabecera');
@@ -55,9 +118,9 @@
   var elementos = document.querySelectorAll(selectores);
   var proceso = document.querySelector('.proceso');
 
-  // Formato con punto de miles también en números de 4 cifras (2.500)
+  // Separador de miles también en números de 4 cifras: 2.500 en español, 2,500 en inglés
   function formatear(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, EN ? ',' : '.');
   }
 
   function contar(el) {
@@ -236,11 +299,11 @@
       var ok = true;
 
       if (!nombre.value.trim()) {
-        marcarError(nombre, 'Escribe tu nombre');
+        marcarError(nombre, M.nombre);
         ok = false;
       }
       if (!emailValido.test(email.value.trim())) {
-        marcarError(email, 'Escribe un email válido');
+        marcarError(email, M.email);
         ok = false;
       }
 
@@ -252,14 +315,14 @@
 
       var boton = formulario.querySelector('button[type="submit"]');
       boton.disabled = true;
-      boton.textContent = 'Enviando…';
+      boton.textContent = M.enviando;
 
       setTimeout(function () {
-        estado.textContent = '¡Gracias, ' + nombre.value.trim() + '! Te responderemos en menos de 24 horas.';
+        estado.textContent = M.graciasContacto(nombre.value.trim());
         estado.classList.add('formulario__estado--ok');
         formulario.reset();
         boton.disabled = false;
-        boton.textContent = 'Enviar solicitud';
+        boton.textContent = M.enviarContacto;
       }, 900);
     });
   }
@@ -329,11 +392,11 @@
 
       var extension = archivo.name.split('.').pop().toLowerCase();
       if (EXTENSIONES.indexOf(extension) === -1) {
-        error(inputCv, 'Formato no válido. Sube un PDF, DOC o DOCX.');
+        error(inputCv, M.formatoCv);
         return false;
       }
       if (archivo.size > MAX_MB * 1024 * 1024) {
-        error(inputCv, 'El archivo pesa ' + tamanoLegible(archivo.size) + '. El máximo es ' + MAX_MB + ' MB.');
+        error(inputCv, M.pesoCv(tamanoLegible(archivo.size), MAX_MB));
         return false;
       }
 
@@ -342,7 +405,7 @@
       var nombre = document.createElement('strong');
       nombre.textContent = archivo.name;
       textoSubida.appendChild(nombre);
-      ayudaSubida.textContent = tamanoLegible(archivo.size) + ' · pulsa para cambiarlo';
+      ayudaSubida.textContent = tamanoLegible(archivo.size) + M.cambiarCv;
       return true;
     }
 
@@ -397,30 +460,30 @@
 
       var nombre = formEmpleo.nombre;
       if (nombre.value.trim().length < 3) {
-        error(nombre, 'Escribe tu nombre y apellidos');
+        error(nombre, M.nombreCompleto);
         fallo(nombre);
       }
 
       var email = formEmpleo.email;
       if (!emailOk.test(email.value.trim())) {
-        error(email, 'Escribe un email válido');
+        error(email, M.email);
         fallo(email);
       }
 
       var telefono = formEmpleo.telefono;
       if (telefono.value.trim() && !/^[+\d][\d\s]{8,14}$/.test(telefono.value.trim())) {
-        error(telefono, 'Teléfono no válido');
+        error(telefono, M.telefono);
         fallo(telefono);
       }
 
       var perfil = formEmpleo.perfil;
       if (perfil.value.trim() && !/^https?:\/\/\S+\.\S+/.test(perfil.value.trim())) {
-        error(perfil, 'Pon el enlace completo, empezando por https://');
+        error(perfil, M.perfil);
         fallo(perfil);
       }
 
       if (!inputCv.files.length) {
-        error(inputCv, 'Adjunta tu currículum');
+        error(inputCv, M.faltaCv);
         fallo(inputCv);
       } else if (!revisarCv()) {
         fallo(inputCv);
@@ -432,7 +495,7 @@
       }
 
       if (primerError) {
-        estadoEmpleo.textContent = 'Revisa los campos marcados.';
+        estadoEmpleo.textContent = M.revisa;
         estadoEmpleo.className = 'candidatura__estado candidatura__estado--error';
         primerError.closest('fieldset').scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', block: 'start' });
         primerError.focus({ preventScroll: true });
@@ -441,19 +504,18 @@
 
       var boton = formEmpleo.querySelector('button[type=submit]');
       boton.disabled = true;
-      boton.textContent = 'Enviando…';
+      boton.textContent = M.enviando;
       estadoEmpleo.textContent = '';
 
       // Simulación del envío (aquí iría la llamada a un servidor)
       setTimeout(function () {
-        estadoEmpleo.textContent = '¡Gracias, ' + nombre.value.trim().split(' ')[0] +
-          '! Hemos recibido tu candidatura para ' + dep.value + '. Te escribiremos a ' + email.value.trim() + '.';
+        estadoEmpleo.textContent = M.graciasEmpleo(nombre.value.trim().split(' ')[0], dep.value, email.value.trim());
         estadoEmpleo.className = 'candidatura__estado candidatura__estado--ok';
         formEmpleo.reset();
         revisarCv();
         cuentaCarta.textContent = '0';
         boton.disabled = false;
-        boton.textContent = 'Enviar candidatura';
+        boton.textContent = M.enviarEmpleo;
       }, 1200);
     });
   }

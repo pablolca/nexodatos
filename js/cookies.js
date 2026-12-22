@@ -33,7 +33,23 @@
   var DURACION_DIAS = 365;               // tiempo que se recuerda la elección
   var CLAVE = 'nexodatos-consentimiento';
 
-  var CATEGORIAS = [
+  var EN = document.documentElement.lang === 'en';   // versión en inglés (carpeta /en/)
+
+  var CATEGORIAS = EN ? [
+    {
+      id: 'necesarias',
+      nombre: 'Necessary',
+      descripcion: 'Essential for the website to work and to remember your cookie choice. They cannot be switched off.',
+      servicios: 'NexoDatos',
+      obligatoria: true
+    },
+    {
+      id: 'externos',
+      nombre: 'Maps and external content',
+      descripcion: 'They let us show content from other companies inside the website. Those companies may set their own cookies.',
+      servicios: 'Google Maps (office map)'
+    }
+  ] : [
     {
       id: 'necesarias',
       nombre: 'Necesarias',
@@ -48,6 +64,25 @@
       servicios: 'Google Maps (mapa de la oficina)'
     }
   ];
+
+  // Textos del aviso y del panel
+  var TX = EN ? {
+    titulo: 'We use cookies',
+    texto: 'We use necessary cookies to make the website work and, with your permission, third-party cookies to show you content such as the map of our office. You can accept them, reject them or choose which ones you want.',
+    masInfo: 'More information', rechazar: 'Reject', configurar: 'Settings', aceptar: 'Accept',
+    panelTitulo: 'Cookie settings',
+    panelIntro: 'Choose which cookies you allow. You can change your choice at any time from the "Cookie settings" link in the footer.',
+    permitir: 'Allow cookies: ', servicios: 'Services: ', siempre: ' · Always active',
+    rechazarTodas: 'Reject all', guardar: 'Save my choice', aceptarTodas: 'Accept all'
+  } : {
+    titulo: 'Usamos cookies',
+    texto: 'Usamos cookies necesarias para que la web funcione y, si nos das permiso, cookies de terceros para mostrarte contenidos como el mapa de nuestra oficina. Puedes aceptarlas, rechazarlas o elegir cuáles quieres.',
+    masInfo: 'Más información', rechazar: 'Rechazar', configurar: 'Configurar', aceptar: 'Aceptar',
+    panelTitulo: 'Configurar cookies',
+    panelIntro: 'Elige qué cookies permites. Puedes cambiar tu elección cuando quieras desde el enlace "Configurar cookies" del pie de página.',
+    permitir: 'Permitir cookies de ', servicios: 'Servicios: ', siempre: ' · Siempre activas',
+    rechazarTodas: 'Rechazar todas', guardar: 'Guardar mi elección', aceptarTodas: 'Aceptar todas'
+  };
 
   // Ruta a la política de privacidad según la carpeta de la página
   var RUTA_PRIVACIDAD = (/\/paginas\//.test(location.pathname) ? '' : 'paginas/') + 'privacidad.html#politica-cookies';
@@ -116,14 +151,13 @@
   banner.hidden = true;
   banner.innerHTML =
     '<div class="nd-aviso__texto">' +
-      '<p class="nd-aviso__titulo" id="nd-aviso-titulo">Usamos cookies</p>' +
-      '<p>Usamos cookies necesarias para que la web funcione y, si nos das permiso, cookies de terceros para mostrarte contenidos como el mapa de nuestra oficina. ' +
-      'Puedes aceptarlas, rechazarlas o elegir cuáles quieres. <a href="' + RUTA_PRIVACIDAD + '">Más información</a></p>' +
+      '<p class="nd-aviso__titulo" id="nd-aviso-titulo">' + TX.titulo + '</p>' +
+      '<p>' + TX.texto + ' <a href="' + RUTA_PRIVACIDAD + '">' + TX.masInfo + '</a></p>' +
     '</div>' +
     '<div class="nd-aviso__botones">' +
-      '<button type="button" class="nd-aviso__boton" data-accion="rechazar">Rechazar</button>' +
-      '<button type="button" class="nd-aviso__boton nd-aviso__boton--texto" data-accion="configurar">Configurar</button>' +
-      '<button type="button" class="nd-aviso__boton" data-accion="aceptar">Aceptar</button>' +
+      '<button type="button" class="nd-aviso__boton" data-accion="rechazar">' + TX.rechazar + '</button>' +
+      '<button type="button" class="nd-aviso__boton nd-aviso__boton--texto" data-accion="configurar">' + TX.configurar + '</button>' +
+      '<button type="button" class="nd-aviso__boton" data-accion="aceptar">' + TX.aceptar + '</button>' +
     '</div>';
 
   /* ---------- Panel de configuración ---------- */
@@ -137,22 +171,22 @@
         '<label class="interruptor' + (c.obligatoria ? ' interruptor--fijo' : '') + '">' +
           '<input type="checkbox" data-categoria="' + c.id + '"' + (c.obligatoria ? ' checked disabled' : '') + '>' +
           '<span class="interruptor__pista" aria-hidden="true"></span>' +
-          '<span class="visualmente-oculto">Permitir cookies de ' + c.nombre + '</span>' +
+          '<span class="visualmente-oculto">' + TX.permitir + c.nombre + '</span>' +
         '</label>' +
       '</div>' +
       '<p>' + c.descripcion + '</p>' +
-      '<p class="nd-preferencias__servicios">Servicios: ' + c.servicios + (c.obligatoria ? ' · Siempre activas' : '') + '</p>' +
+      '<p class="nd-preferencias__servicios">' + TX.servicios + c.servicios + (c.obligatoria ? TX.siempre : '') + '</p>' +
     '</li>';
   }).join('');
   panel.innerHTML =
     '<form method="dialog" class="nd-preferencias__form">' +
-      '<h2 id="nd-preferencias-titulo">Configurar cookies</h2>' +
-      '<p class="nd-preferencias__intro">Elige qué cookies permites. Puedes cambiar tu elección cuando quieras desde el enlace "Configurar cookies" del pie de página.</p>' +
+      '<h2 id="nd-preferencias-titulo">' + TX.panelTitulo + '</h2>' +
+      '<p class="nd-preferencias__intro">' + TX.panelIntro + '</p>' +
       '<ul class="nd-preferencias__lista">' + filas + '</ul>' +
       '<div class="nd-aviso__botones">' +
-        '<button type="button" class="nd-aviso__boton" data-accion="rechazar">Rechazar todas</button>' +
-        '<button type="button" class="nd-aviso__boton" data-accion="guardar">Guardar mi elección</button>' +
-        '<button type="button" class="nd-aviso__boton" data-accion="aceptar">Aceptar todas</button>' +
+        '<button type="button" class="nd-aviso__boton" data-accion="rechazar">' + TX.rechazarTodas + '</button>' +
+        '<button type="button" class="nd-aviso__boton" data-accion="guardar">' + TX.guardar + '</button>' +
+        '<button type="button" class="nd-aviso__boton" data-accion="aceptar">' + TX.aceptarTodas + '</button>' +
       '</div>' +
     '</form>';
 
